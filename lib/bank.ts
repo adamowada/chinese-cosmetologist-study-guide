@@ -41,11 +41,7 @@ const additions: Question[] = supplement.newQuestions.filter(eligible).map((q) =
 });
 export const byId = new Map([...questions, ...additions].map((q) => [q.id, q]));
 export const waQuestions = [...byId.values()].filter((q) => q.topic);
-export const archive = new Map(raw.questions.map((q) => [q.id, q]));
-export const audit = Object.values(supplement.auditGroups).flatMap((group) =>
-  group.ids.map((id) => ({ row: archive.get(id)!, group }))).sort((a,b) => a.row.page - b.row.page);
-
-if (byId.size !== 655 || waQuestions.length !== 335 || audit.some(({row}) => byId.has(row.id)))
+if (byId.size !== 655 || waQuestions.length !== 335)
   throw Error("題庫資料不一致");
 for (const form of forms) {
   const counted = form.questionIds.filter((id) => !form.pilotIds.includes(id));
@@ -72,4 +68,41 @@ export const sections = raw.sections.map(({ id, title }) => ({
 export function sectionName(id: string) {
   if (id.startsWith("WA.")) return topics[id.slice(3) as Topic];
   return sections.find((s) => s.id === id)?.title ?? "分類練習";
+}
+
+// Keep the old section IDs for saved sessions. New screens share this single subject list.
+const subjects = {
+  S1: ["衛生與安全", 9],
+  S2: ["人體與頭髮", 1],
+  S3: ["基礎化學", 8],
+  H1: ["諮詢與紀錄", 14],
+  H2: ["工具與設備", 2],
+  H3: ["洗護與頭皮", 3],
+  H4: ["剪髮與造型", 5],
+  H5: ["燙髮與染髮", 4],
+  skin: ["皮膚與美容", 11],
+  nails: ["指甲護理", 10],
+} as const;
+export type Subject = keyof typeof subjects;
+
+const sectionSubject: Record<string, Subject> = {
+  "1.1": "S2", "1.2": "S2", "1.3": "H2", "1.4": "H3", "1.5": "H5",
+  "1.6": "H4", "1.7": "H5", "1.8": "H5", "1.9": "S3", "1.10": "S1",
+  "1.11": "nails", "1.12": "skin", "1.13": "H4",
+};
+
+export function subjectOf(q: Question): Subject {
+  return q.topic ?? sectionSubject[q.section];
+}
+
+export const subjectName = (id: Subject) => subjects[id][0];
+export const categories = (Object.keys(subjects) as Subject[]).map((id) => ({
+  id, title: subjectName(id), art: subjects[id][1],
+  ids: [...byId.values()].filter((q) => subjectOf(q) === id).map((q) => q.id),
+}));
+
+export function currentCategories(ids: string[]): string[] {
+  if (!ids.every((id) => id in sectionSubject)) return ids;
+  return ids.length === sections.length ? categories.map((c) => c.id)
+    : [...new Set(ids.map((id) => sectionSubject[id]))];
 }

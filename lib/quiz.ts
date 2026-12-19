@@ -1,4 +1,4 @@
-import { byId, questions, sectionName, sections, forms, diagnostic, topicCodes, domainFor, waQuestions, type Topic } from "./bank";
+import { byId, categories, currentCategories, subjectOf, subjectName, type Subject, questions, sectionName, sections, forms, diagnostic, topicCodes, domainFor, type Topic } from "./bank";
 
 export const EXAM_SIZE = 110;
 export const EXAM_MINUTES = 90;
@@ -20,17 +20,25 @@ export type Preferences = { settings: Settings; fontSize: FontSize };
 
 export function defaults(): Preferences {
   return {
-    settings: { count: 25, minutes: null, sectionIds: sections.map((s) => s.id), feedback: "immediate" },
+    settings: { count: 25, minutes: null, sectionIds: categories.map((s) => s.id), feedback: "immediate" },
     fontSize: "标准",
   };
 }
 
-export function questionPool(sectionIds: string[]) {
-  return sections.filter((section) => sectionIds.includes(section.id)).flatMap((section) => section.ids);
+export function practiceDefaults(saved?: Preferences | null): Preferences {
+  if (!saved) return defaults();
+  const sectionIds = currentCategories(saved.settings.sectionIds);
+  const count = Math.min(saved.settings.count, questionPool(sectionIds).length);
+  return { ...saved, settings: { ...saved.settings, count, sectionIds } };
 }
 
-export function suggestedMinutes(count: number) {
-  return Math.ceil(count * EXAM_MINUTES / EXAM_SIZE);
+// Accept the original filters only when replaying or validating a previous session.
+function groups(ids: string[]) {
+  return typeof ids[0] === "string" && ids[0].startsWith("1.") ? sections : categories;
+}
+
+export function questionPool(sectionIds: string[]) {
+  return groups(sectionIds).filter((section) => sectionIds.includes(section.id)).flatMap((section) => section.ids);
 }
 
 export const MAX_MINUTES = 999;
@@ -38,13 +46,13 @@ export function validSettings(settings?: Settings): settings is Settings {
   if (!settings) return false;
   const { count, minutes, sectionIds, feedback } = settings;
   return Array.isArray(sectionIds) && new Set(sectionIds).size === sectionIds.length
-    && sectionIds.every((id) => sections.some((s) => s.id === id))
+    && sectionIds.every((id) => typeof id === "string" && groups(sectionIds).some((s) => s.id === id))
     && Number.isInteger(count) && count > 0 && count <= questionPool(sectionIds).length
     && (minutes === null || (Number.isInteger(minutes) && minutes > 0 && minutes <= MAX_MINUTES))
     && (feedback === "immediate" || feedback === "after");
 }
 
-type Mode = "exam" | "practice" | "retry" | "topic" | "related" | "mock" | "diagnostic";
+type Mode = "quick" | "exam" | "practice" | "retry" | "topic" | "related" | "mock" | "diagnostic";
 type Answers = Record<string, number>;
 interface PaperState {
   attemptId: string;
@@ -78,7 +86,9 @@ export interface Progress {
   tags: Record<string, Tag>;
   blanks: string[];
   seen: string[];
-  // Missing on first use and legacy saves. Null means the user opted out.
+  answered?: string[];
+  fontSize?: FontSize;
+  // Older saves may have opted out of remembering settings.
   preferences?: Preferences | null;
   active: Session | null;
   wrong: Answers;
@@ -92,10 +102,11 @@ export function emptyProgress(): Progress {
 export function titleOf(s: Session) {
   if (s.mode === "mock") return `華州模擬考 ${s.form}`;
   if (s.mode === "diagnostic") return "雙語練習";
-  if (s.mode === "topic") return "專項練習";
+  if (s.mode === "quick") return "快速練習";
+  if (s.mode === "topic") return subjectName(subjectOf(byId.get(s.ids[0])!));
   if (s.mode === "related") return "觀念練習";
-  if (s.mode === "custom") return "自定義練習";
-  if (s.mode === "exam") return "原題庫練習";
+  if (s.mode === "custom") return "自訂練習";
+  if (s.mode === "exam") return "隨機測驗";
   if (s.mode === "retry") return "錯題重練";
   return sectionName(byId.get(s.ids[0])!.section);
 }
@@ -114,16 +125,30 @@ function sample(pool: string[], count: number) {
   return pool.slice(0, count);
 }
 
+// Give Washington material priority without making the other subjects unreachable.
+// Reserve up to four places in five, then sample the rest from the whole pool.
+function preferred(pool: string[], count: number) {
+  const relevant = pool.filter((id) => byId.get(id)!.topic);
+  const priority = sample(relevant, Math.min(Math.ceil(count * 0.8), relevant.length));
+  const taken = new Set(priority);
+  const rest = sample(pool.filter((id) => !taken.has(id)), count - priority.length);
+  return sample([...priority, ...rest], count);
+}
+
 export function createCustomSession({ settings, fontSize }: Preferences, now = Date.now()): CustomSession {
   if (!validSettings(settings) || !FONT_SIZES.includes(fontSize)) throw new Error("練習設置無效");
-  const ids = sample(questionPool(settings.sectionIds), settings.count);
+  const ids = preferred(questionPool(settings.sectionIds), settings.count);
   return {
     ...createSession("practice", ids, now), mode: "custom", settings, fontSize,
     deadline: settings.minutes === null ? null : now + settings.minutes * 60_000,
   };
 }
 
-export function replay(s: Session, now = Date.now()): Session {
+export function replay(s: Session, now = Date.now(), seen: string[] = []): Session {
+  if (s.mode === "quick" || s.mode === "topic") {
+    const subject = s.mode === "topic" ? subjectOf(byId.get(s.ids[0])!) : undefined;
+    return { ...drill(subject, seen, now), fontSize: s.fontSize };
+  }
   if (s.mode === "mock") return { ...createMock(s.form!, now), fontSize: s.fontSize };
   if (s.mode === "diagnostic") return { ...createDiagnostic(s.deadline !== null, now), language: s.language, fontSize: s.fontSize };
   if (s.mode === "custom") return createCustomSession(s, now);
@@ -142,12 +167,13 @@ export function createDiagnostic(timed = false, now = Date.now()): StandardSessi
     language: "中文", deadline: timed ? now + diagnostic.practiceMinutes * 60000 : null };
 }
 
-export function drill(topic: Topic, seen: string[]) {
-  const ids = waQuestions.filter((q) => q.topic === topic).map((q) => q.id);
-  const fresh = ids.filter((id) => !seen.includes(id));
-  const first = sample(fresh, Math.min(10, fresh.length));
-  const used = ids.filter((id) => seen.includes(id));
-  return createSession("topic", first.concat(sample(used, Math.min(used.length, 10 - first.length))));
+export function drill(subject: Subject | undefined, seen: string[], now = Date.now()) {
+  const pool = subject ? questionPool([subject]) : [...byId.keys()];
+  const used = new Set(seen);
+  const fresh = pool.filter((id) => !used.has(id));
+  const first = preferred(fresh, Math.min(10, fresh.length));
+  const rest = preferred(pool.filter((id) => used.has(id)), Math.min(10, pool.length) - first.length);
+  return createSession(subject ? "topic" : "quick", [...first, ...rest], now);
 }
 
 export function createSession(mode: Exclude<Mode, "mock" | "diagnostic">, ids: string[] = [], now = Date.now()): StandardSession {
@@ -232,6 +258,13 @@ function snapshot(s: Session, finishedAt: number, expired: boolean): Result {
     topicOrder: s.ids.map((id) => byId.get(id)!.topic ?? null) };
 }
 
+export function answeredIds(progress: Progress) {
+  return new Set([
+    ...(progress.answered ?? progress.history.flatMap((r) => Object.keys(r.answers))),
+    ...Object.keys(progress.active?.answers ?? {}),
+  ]);
+}
+
 export function finish(progress: Progress, now = Date.now()): Progress {
   const s = progress.active;
   if (!s || progress.history.some((r) => r.attemptId === s.attemptId)) return progress;
@@ -257,14 +290,15 @@ export function finish(progress: Progress, now = Date.now()): Progress {
     retained.add(r.form);
     return i < 100 || latest || r.round === 1;
   });
-  return { ...progress, active: null, wrong, blanks: [...blanks], seen, history };
+  return { ...progress, active: null, wrong, blanks: [...blanks], seen, answered: [...answeredIds(progress)], history };
 }
 
 export function prepare(progress: Progress, session: Session): Session {
   const seen = new Set([...progress.seen, ...(progress.active?.visited ?? [])]);
   const prior = session.ids.filter((id) => seen.has(id)).length;
   const previous = progress.history.find((r) => r.mode === session.mode && r.form === session.form);
-  return { ...session, prior, round: (previous?.round ?? 0) + 1 };
+  const fontSize = progress.fontSize ?? session.fontSize ?? progress.preferences?.fontSize ?? "标准";
+  return { ...session, fontSize, prior, round: (previous?.round ?? 0) + 1 };
 }
 
 function validConfiguration(s: Session) {
@@ -288,12 +322,13 @@ function validConfiguration(s: Session) {
   }
   const settings = s.settings;
   if (!validSettings(settings) || !s.fontSize || settings.count !== s.ids.length) return false;
-  return s.ids.every((id) => settings.sectionIds.includes(byId.get(id)!.section))
+  const allowed = new Set(questionPool(settings.sectionIds));
+  return s.ids.every((id) => allowed.has(id))
     && s.deadline === (settings.minutes === null ? null : s.startedAt + settings.minutes * 60_000);
 }
 
 function validSession(s: Session) {
-  return s && ["exam", "retry", "practice", "custom", "mock", "diagnostic", "related", "topic"].includes(s.mode)
+  return s && ["quick", "exam", "retry", "practice", "custom", "mock", "diagnostic", "related", "topic"].includes(s.mode)
     && Array.isArray(s.ids) && s.ids.length > 0 && s.ids.every((id) => byId.has(id))
     && new Set(s.ids).size === s.ids.length
     && Number.isInteger(s.index) && s.index >= 0 && s.index < s.ids.length
@@ -329,8 +364,10 @@ export function restore(raw: string | null): Progress {
         ? { ...r, attemptId: entry.attemptId, visited: entry.visited } : snapshot(entry, r.finishedAt, r.expired));
     }
     restored.seen = [...seen];
+    if (Array.isArray(data.answered)) restored.answered = data.answered.filter((id) => byId.has(id));
     if (data.active && validSession(data.active) && !attempts.has(data.active.attemptId))
       restored.active = migrate(data.active, "active");
+    if (data.fontSize && FONT_SIZES.includes(data.fontSize)) restored.fontSize = data.fontSize;
     const prefs = data.preferences;
     if (prefs === null || (prefs && validSettings(prefs.settings) && FONT_SIZES.includes(prefs.fontSize))) {
       restored.preferences = prefs;

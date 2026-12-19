@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { byId, sections } from "../lib/bank";
+import { categories, subjectOf, byId, sections } from "../lib/bank";
 import { createCustomSession, createSession, choose, defaults, emptyProgress, finish, immediateFeedback,
-  questionPool, remaining, replay, restore, suggestedMinutes, validSettings } from "../lib/quiz";
+  questionPool, remaining, replay, restore, practiceDefaults, drill, validSettings } from "../lib/quiz";
 
 test("custom practice samples only the selected pool and checks count and time bounds", () => {
   const config = defaults();
@@ -19,8 +19,6 @@ test("custom practice samples only the selected pool and checks count and time b
   }
   for (const minutes of [-1, 0, 1.5, 1000]) assert.equal(validSettings({ ...settings, minutes }), false);
   for (const sectionIds of [[], ["bad"], ["1.1", "1.1"]]) assert.equal(validSettings({ ...settings, sectionIds }), false);
-  assert.equal(suggestedMinutes(110), 90);
-  assert.equal(suggestedMinutes(25), 21);
 });
 
 test("delayed feedback allows edits until the deadline, and replay uses fresh timing and selections", () => {
@@ -47,7 +45,7 @@ test("invalid saved custom settings do not discard standard history or permit ou
   const preferences = defaults();
   const active = createCustomSession(preferences);
   const historical = finish({ ...emptyProgress(), active: createSession("exam") });
-  const other = sections.find((section) => section.id !== byId.get(active.ids[0])!.section && section.ids.length >= 25)!;
+  const other = categories.find((section) => section.id !== subjectOf(byId.get(active.ids[0])!) && section.ids.length >= 25)!;
   const saved = restore(JSON.stringify({
     ...historical, active: { ...active, settings: { ...active.settings, sectionIds: [other.id] } },
     preferences: { settings: { count: -1 } },
@@ -55,4 +53,40 @@ test("invalid saved custom settings do not discard standard history or permit ou
   assert.equal(saved.active, null);
   assert.deepEqual(saved.history, historical.history);
   assert.equal(saved.preferences, undefined);
+});
+
+test("one complete category list covers all 655 eligible questions and all drill sizes", () => {
+  const pool = questionPool(defaults().settings.sectionIds);
+  assert.equal(pool.length, 655);
+  assert.deepEqual(new Set(pool), new Set(byId.keys()));
+  for (const c of categories) {
+    const partial = c.ids.slice(3);
+    const round = drill(c.id, partial);
+    assert.equal(round.ids.length, 10);
+    assert.equal(new Set(round.ids).size, 10);
+    assert.ok(round.ids.every((id) => c.ids.includes(id)));
+    assert.ok(c.ids.slice(0,3).every((id) => round.ids.includes(id)));
+    assert.equal(round.deadline, null);
+  }
+  const quick = drill(undefined, []);
+  assert.equal(quick.mode, "quick");
+  assert.ok(quick.ids.filter(id => byId.get(id)!.topic).length >= 8);
+  const next = replay(quick, Date.now(), quick.ids);
+  assert.ok(!next.ids.some(id => quick.ids.includes(id)));
+  assert.deepEqual(restore(JSON.stringify({...emptyProgress(), active: quick})).active, quick);
+  const seenWA = [...byId.values()].filter(q => q.topic).map(q => q.id);
+  assert.ok(drill(undefined, seenWA).ids.every(id => !byId.get(id)!.topic));
+});
+
+test("legacy filters keep saved attempts intact and map to current subjects for new sessions", () => {
+  const prefs = defaults();
+  prefs.settings.sectionIds = sections.map(s => s.id);
+  assert.deepEqual(practiceDefaults(prefs),defaults());
+  prefs.settings.sectionIds = ["1.7","1.8"];
+  const active = createCustomSession(prefs);
+  const data = restore(JSON.stringify({...emptyProgress(),active,preferences:prefs}));
+  assert.deepEqual(data.active, active);
+  assert.deepEqual(practiceDefaults(data.preferences).settings.sectionIds,["H5"]);
+  assert.equal(questionPool(prefs.settings.sectionIds).length,136);
+  assert.equal(validSettings({...prefs.settings,sectionIds:["1.7","H5"]}),false);
 });

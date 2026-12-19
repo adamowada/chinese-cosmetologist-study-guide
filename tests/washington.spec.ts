@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
-import { byId, forms, questions, diagnostic } from "../lib/bank";
-import { LEGACY_KEY, STORAGE_KEY, type Progress } from "../lib/quiz";
+import { byId, forms, questions, diagnostic, subjectOf, subjectName } from "../lib/bank";
+import { LEGACY_KEY, STORAGE_KEY, createSession, emptyProgress, type Progress } from "../lib/quiz";
 
 const btn = (p:Page,name:string) => p.getByRole("button",{name,exact:true});
 const read = (p:Page):Promise<Progress> => p.evaluate((k)=> JSON.parse(localStorage.getItem(k)!),STORAGE_KEY);
@@ -8,8 +8,8 @@ async function start(p:Page, letter = "A") {
   await p.goto("/");
   await btn(p,"開始模擬考").click();
   expect((await read(p))?.active).toBeFalsy();
-  await p.locator(".form-list button").filter({hasText:letter+" 卷"}).click();
-  await btn(p,"開始作答 · "+letter+" 卷").click();
+  await p.getByRole("combobox").selectOption(letter);
+  await btn(p,"開始考試").click();
   await expect(p.getByRole("timer")).toBeVisible();
 }
 
@@ -23,7 +23,7 @@ test("mock has no hints, keyboard radio, exact order, flags, accessible grid, co
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("radio").nth(1)).toBeChecked();
   await page.getByRole("radio").nth(q.answer===1 ? 1 : 0).click();
-  await btn(page,"標記複查").click();
+  await btn(page,"標記").click();
   const pilot = s.ids.indexOf(s.pilotIds![0]);
   await btn(page,`第 ${pilot+1} 題，未答`).click();
   await expect(page.locator("#prompt")).toBeFocused();
@@ -38,22 +38,29 @@ test("mock has no hints, keyboard radio, exact order, flags, accessible grid, co
   await btn(page,"繼續答題").click();
   await btn(page,"交卷").click();
   await btn(page,"確認提交").click();
-  await expect(page.locator(".summary")).toContainText("本次答對 0 / 100");
+  await expect(page.locator(".summary")).toContainText("0 / 100");
+  await expect(page.locator(".review-item")).toHaveCount(1);
+  await expect(page.locator(".mistake-tags")).toHaveCount(0);
+  await page.screenshot({path:info.outputPath("result.png")});
+  await btn(page,"全部").click();
   await expect(page.locator(".review-item")).toHaveCount(110);
   await expect(page.getByText("試測題，不計分",{exact:true})).toHaveCount(10);
   await expect(page.locator(".analysis")).toContainText("科學概念 0 / 45");
-  await page.screenshot({path:info.outputPath("result.png")});
-  await btn(page,"試測題").click();
-  await expect(page.locator(".review-item")).toHaveCount(10);
-  await btn(page,"答錯").click();
+  await btn(page,"錯題 1").click();
+  await btn(page,"第 1 題資訊").click();
   await btn(page,"觀念不清").click();
   await page.reload();
+  await btn(page,"第 1 題資訊").click();
   await expect(page.locator(".review-item").first().getByRole("button",{name:"觀念不清"})).toHaveAttribute("aria-pressed","true");
+  await page.getByText("查看詳細分析").click();
+  await btn(page,"查看試測題").click();
+  await expect(page.locator(".review-item")).toHaveCount(10);
+  await expect(page.locator(".weak-link")).toHaveCount(1);
   await page.locator(".weak-link").first().click();
-  await expect(page.getByRole("heading",{name:"專項練習"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:subjectName(subjectOf(q))})).toBeVisible();
   const drill = (await read(page)).active!;
   expect(drill.ids).toHaveLength(10);
-  expect(new Set(drill.ids.map(id=>byId.get(id)?.topic)).size).toBe(1);
+  expect(new Set(drill.ids.map(id=>subjectOf(byId.get(id)!))).size).toBe(1);
   await page.getByRole("radio").first().click();
   await expect(page.locator(".feedback")).toBeVisible();
 });
@@ -61,8 +68,9 @@ test("mock has no hints, keyboard radio, exact order, flags, accessible grid, co
 test("phone diagnostic keeps WA-01 selection across languages and long English options fit",async ({page},info)=>{
   await page.setViewportSize({width:320,height:640});
   await page.goto("/");
-  await btn(page,"雙語練習").click();
-  await expect(page.getByRole("dialog")).toContainText("18、22、18");
+  await btn(page,"學習工具").click();
+  await page.getByRole("button",{name:/雙語練習/}).click();
+  await expect(page.getByRole("dialog")).not.toContainText("重疊");
   await btn(page,"開始雙語練習").click();
   await expect(page.getByRole("timer")).toHaveCount(0);
   await page.getByRole("radio").nth(2).click();
@@ -80,20 +88,23 @@ test("phone diagnostic keeps WA-01 selection across languages and long English o
   await page.screenshot({path:info.outputPath("bilingual.png"),fullPage:true});
   await btn(page,"交卷").click();
   await btn(page,"確認提交").click();
-  await expect(page.locator(".summary")).toContainText("本次答對 1 / 60");
+  await expect(page.locator(".summary")).toContainText("1 / 60");
+  await btn(page,"全部").click();
   await expect(page.locator(".review-item")).toHaveCount(60);
+  await btn(page,"第 1 題資訊").click();
   await expect(page.locator(".review-item").first()).toContainText("WAC (7)");
   expect(await page.locator("body").evaluate(b=>b.scrollWidth)).toBe(320);
   await btn(page,"首頁").click();
   await btn(page,"開始模擬考").click();
-  await expect(page.locator(".form-list button").first()).toContainText("已練過 2 題");
+  await expect(page.getByRole("dialog")).not.toContainText("已練過");
 });
 
-test("study cards, bilingual vocabulary, checklist, audit links, deep link and back",async ({page})=>{
+test("study cards, bilingual vocabulary, checklist, related practice, deep link and back",async ({page})=>{
   await page.setViewportSize({width:390,height:750});
   await page.goto("/#study");
   await expect(page.locator(".hidden-answer")).toHaveCount(12);
   await page.locator("summary").first().click();
+  await page.locator(".sources summary").first().click();
   await expect(page.locator(".sources a").first()).toHaveAttribute("href",/308-20-110$/);
   await btn(page,"雙語詞彙").click();
   await btn(page,"first").click();
@@ -104,30 +115,19 @@ test("study cards, bilingual vocabulary, checklist, audit links, deep link and b
   await page.reload();
   await btn(page,"實作清單").click();
   await expect(page.locator(".task input").last()).toBeChecked();
-  await page.getByRole("button",{name:/原題勘誤/}).click();
-  await expect(page.locator(".review-item")).toHaveCount(121);
+  await expect(page.locator("body")).not.toContainText("原題勘誤");
   await page.evaluate(() => { document.documentElement.dataset.historyTest = "same" });
+  await btn(page,"首頁").click();
   await page.goBack();
   await expect(btn(page,"實作清單")).toBeVisible();
   await page.goForward();
   await expect(page.locator("html")).toHaveAttribute("data-history-test","same");
-  await page.getByLabel("複習建議").selectOption("replace");
-  await page.getByLabel("原題狀態").selectOption("invalid");
-  await expect(page.locator(".review-item")).toHaveCount(7);
-  await page.getByRole("searchbox").fill("1.4.37");
-  await expect(page.locator(".review-item")).toHaveCount(1);
-  await page.getByText("舊題資料，請勿作為實務指引").click();
-  await expect(page.getByText("無可靠答案")).toBeVisible();
-  await page.getByLabel("複習建議").selectOption("");
-  await page.getByLabel("原題狀態").selectOption("");
-  await page.getByRole("searchbox").fill("1.10.10");
-  await btn(page,"查看原題建議 1.10.8").click();
-  await expect(page.getByRole("searchbox")).toHaveValue("1.10.8");
-  await page.getByRole("searchbox").fill("1.7.46b");
-  await expect(btn(page,"練習原題 1.7.46")).toBeVisible();
-  await page.getByRole("searchbox").fill("1.4.37");
-  await btn(page,"相關練習 · 3 題").click();
-  expect((await read(page)).active!.ids).toEqual(["WA-24","WA-25","WA-44"]);
+  await btn(page,"學習工具").click();
+  await page.locator("summary").first().click();
+  await page.getByRole("button",{name:/相關練習/}).first().click();
+  expect((await read(page)).active!.mode).toBe("related");
+  await page.getByRole("radio").first().click();
+  await expect(page.locator(".feedback")).toBeVisible();
 });
 
 test("old local progress migrates once, scroll and flags survive, quota error remains visible",async ({page})=>{
@@ -164,6 +164,7 @@ test("simultaneous tabs, warnings and background expiry yield one record",async 
   await page.goBack();
   await expect(page.getByText(/繼續作答/)).toBeVisible();
   await expect(page.locator(".navigation")).toHaveCount(0);
+  await expect(page.getByRole("timer")).toHaveText(/^(09|10):/);
   await page.getByText(/繼續作答/).click();
   await page.clock.fastForward(9*60000);
   await expect(page.getByRole("status")).toContainText("1 分鐘");
@@ -172,15 +173,15 @@ test("simultaneous tabs, warnings and background expiry yield one record",async 
   await expect(page.locator(".summary")).toContainText("時間到");
   await expect(other.locator(".summary")).toContainText("時間到");
   expect((await read(page)).history).toHaveLength(1);
-  await btn(page,"按原設定再練一次").click();
+  await btn(page,"再練一次").click();
   await btn(page,"確認開始").click();
   await expect(page.getByRole("timer")).toBeVisible();
   expect((await read(page)).active!.round).toBe(2);
   await btn(page,"交卷").click();
   await btn(page,"確認提交").click();
-  await btn(page,"練習記錄").click();
+  await btn(page,"記錄").click();
   await expect(page.locator(".history-item")).toHaveCount(2);
-  await btn(page,"各卷首次作答").click();
+  await btn(page,"首次成績").click();
   await expect(page.locator(".history-item")).toHaveCount(1);
 });
 
@@ -196,17 +197,15 @@ test("paper C on a phone, small grid and the longest Chinese stem", async ({page
   await expect(page.locator(".summary")).toContainText("未答 100 題");
   expect((await read(page)).blanks).toHaveLength(100);
   expect(await page.locator("body").evaluate(b=>b.scrollWidth)).toBe(320);
-  await btn(page,"分類練習").click();
   const longest = questions.reduce((a,b) => a.question.length > b.question.length ? a : b);
-  const sectionIds = questions.filter(q => q.section === longest.section);
-  const index = sectionIds.indexOf(longest);
-  const sectionNo = [...new Set(questions.map(q=>q.section))].indexOf(longest.section);
-  await page.locator(".category").nth(sectionNo).click();
-  await btn(page,"答題卡").click();
-  await page.getByRole("dialog").getByRole("button",{name:`第 ${index+1} 題，未答`,exact:true}).click();
+  const active = createSession("practice",[longest.id, questions.find(q=>q.id!==longest.id)!.id]);
+  await page.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key:STORAGE_KEY,raw:JSON.stringify({...emptyProgress(), active})});
+  await page.goto("/#paper");
+  await page.reload();
   await btn(page,"字體大小").click();
   await btn(page,"特大").click();
   await expect(page.locator("#prompt")).toHaveText(longest.question);
+  await expect(btn(page,"下一題")).toBeInViewport({ratio:1});
   await page.getByRole("radio").last().click();
   expect(await page.locator("body").evaluate(b=>b.scrollWidth)).toBe(320);
 });
@@ -214,7 +213,8 @@ test("paper C on a phone, small grid and the longest Chinese stem", async ({page
 test("timed diagnostic and direct reload use the original absolute deadline",async ({page})=>{
   await page.clock.install();
   await page.goto("/");
-  await btn(page,"雙語練習").click();
+  await btn(page,"學習工具").click();
+  await page.getByRole("button",{name:/雙語練習/}).click();
   await btn(page,"限時 49 分鐘").click();
   await btn(page,"開始雙語練習").click();
   const data = await read(page);
@@ -222,20 +222,20 @@ test("timed diagnostic and direct reload use the original absolute deadline",asy
   await page.reload();
   await expect(page.getByRole("timer")).toBeVisible();
   await page.clock.fastForward(49*60000);
-  await expect(page.locator(".summary")).toContainText("本次答對 0 / 60");
+  await expect(page.locator(".summary")).toContainText("0 / 60");
   expect((await read(page)).history).toHaveLength(1);
 });
 
 test("browser Back restores the scroll position of the original category list", async ({page}) => {
   await page.setViewportSize({width:390,height:650});
   await page.goto("/#categories");
-  await expect(page.locator(".category")).toHaveCount(13);
+  await expect(page.locator(".category")).toHaveCount(10);
   await page.evaluate(() => window.scrollTo(0,document.body.scrollHeight));
   const y = await page.evaluate(() => window.scrollY);
   expect(y).toBeGreaterThan(100);
   await page.locator(".category").last().click();
   await expect(page.locator("#prompt")).toBeFocused();
   await page.goBack();
-  await expect(page.locator(".category")).toHaveCount(13);
+  await expect(page.locator(".category")).toHaveCount(10);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(y);
 });

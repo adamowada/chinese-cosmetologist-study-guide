@@ -1,37 +1,36 @@
 import { test, expect, type Page } from "@playwright/test";
-import { byId } from "../lib/bank";
-import { STORAGE_KEY, type Progress } from "../lib/quiz";
+import { byId, subjectOf } from "../lib/bank";
+import { STORAGE_KEY, type Progress, type Preferences, emptyProgress, createCustomSession, choose, toggleFlag, finish } from "../lib/quiz";
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 const read = (page: Page): Promise<Progress> =>
   page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY);
-const range = (page: Page) => page.getByRole("button", { name: /題目範圍/ });
-const customCount = (page: Page) => page.getByLabel("自定義題目數量");
-const customTime = (page: Page) => page.getByLabel("自定義練習時間");
+const range = (page: Page) => page.getByRole("button", { name: /^分類/ });
+const customCount = (page: Page) => page.getByLabel("自訂題數");
+const customTime = (page: Page) => page.getByLabel("自訂時間（分鐘）");
 
 test("mobile custom pool, saved settings, font adjustment, reload, history and repeat", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
-  await button(page, "自定義練習").click();
+  await button(page, "自訂練習").click();
   await range(page).click();
   await button(page, "清空選擇").click();
   await expect(button(page, "完成")).toBeDisabled();
-  await page.getByRole("checkbox", { name: "化妝品" }).check();
-  await page.getByRole("checkbox", { name: "頭髮燙染" }).check();
-  await expect(page.getByText("題量將調整為 14 題")).toBeVisible();
+  await page.getByRole("checkbox", { name: "指甲護理" }).check();
+  await expect(page.getByText("題量將調整為 18 題")).toBeVisible();
   await button(page, "完成").click();
-  await expect(customCount(page)).toHaveValue("14");
+  await expect(customCount(page)).toHaveValue("18");
   await expect(button(page, "25")).toBeDisabled();
-  await customCount(page).fill("15");
+  await customCount(page).fill("19");
   await expect(button(page, "開始練習")).toBeDisabled();
   await customCount(page).fill("12");
-  await button(page, "提交後顯示").click();
-  await button(page, "大").click();
+  await button(page, "交卷後顯示").click();
+  await expect(button(page, "大")).toHaveCount(0);
   await button(page, "開始練習").click();
   await expect(page.getByRole("timer")).toHaveCount(0);
   const active = (await read(page)).active!;
   expect(active.ids).toHaveLength(12);
-  expect(active.ids.every((id) => ["1.5", "1.9"].includes(byId.get(id)!.section))).toBe(true);
+  expect(active.ids.every((id) => subjectOf(byId.get(id)!) === "nails")).toBe(true);
   await expect(page.locator(".option [lang]")).toHaveText(byId.get(active.ids[0])!.options);
   await page.locator(".option").first().click();
   await page.locator(".option").nth(1).click();
@@ -42,27 +41,27 @@ test("mobile custom pool, saved settings, font adjustment, reload, history and r
   await expect(page.locator("article")).toHaveAttribute("data-size", "特大");
   await expect(page.locator(".option").nth(1)).toHaveAttribute("aria-checked", "true");
   expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(320);
-  await button(page, "結束練習").first().click();
+  await button(page, "交卷").first().click();
   await button(page, "確認提交").click();
   await expect(page.locator(".summary")).toContainText("12 題 · 不限時");
-  await button(page, "練習記錄").click();
+  await button(page, "記錄").click();
   await page.locator(".history-item").first().click();
-  await button(page, "按原設定再練一次").click();
+  await button(page, "再練一次").click();
   await expect(page.locator("article")).toHaveAttribute("data-size", "特大");
   const replay = (await read(page)).active!;
   expect(replay.settings).toEqual(active.settings);
   expect(replay.answers).toEqual({});
-  await button(page, "退出").click();
-  await button(page, "確認退出").click();
-  await button(page, "自定義練習").click();
+  await button(page, "離開").click();
+  await button(page, "確認離開").click();
+  await button(page, "自訂練習").click();
   await expect(customCount(page)).toHaveValue("12");
-  await expect(button(page, "特大")).toHaveAttribute("aria-pressed", "true");
-  await expect(button(page, "提交後顯示")).toHaveAttribute("aria-pressed", "true");
-  await button(page, "恢復預設值").click();
+  expect((await read(page)).fontSize).toBe("特大");
+  await expect(button(page, "交卷後顯示")).toHaveAttribute("aria-pressed", "true");
+  await button(page, "恢復預設").click();
   await expect(button(page, "25")).toHaveAttribute("aria-pressed", "true");
-  await expect(range(page)).toContainText("595 題");
+  await expect(range(page)).toContainText("全部分類");
   await button(page, "關閉").click();
-  await button(page, "分類練習").click();
+  await button(page, "開始模擬考").click();
   await button(page, "開始考試").click();
   await button(page, "放棄並開始").click();
   await expect(page.getByRole("timer")).toBeVisible();
@@ -72,17 +71,16 @@ test("mobile custom pool, saved settings, font adjustment, reload, history and r
   expect(standard.settings).toBeUndefined();
 });
 
-test("custom time suggestion, immediate feedback, opt out and automatic submission", async ({ page }) => {
+test("custom time validation, immediate feedback, remembered settings and automatic submission", async ({ page }) => {
   await page.clock.install();
   await page.goto("/");
-  await button(page, "自定義練習").click();
+  await button(page, "自訂練習").click();
   await button(page, "50").click();
-  await button(page, "建議 41 分鐘").click();
-  await expect(customTime(page)).toHaveValue("41");
+  await button(page, "30").click();
   await customTime(page).fill("1000");
   await expect(button(page, "開始練習")).toBeDisabled();
   await customTime(page).fill("1");
-  await page.getByRole("checkbox", { name: "記住我的設定" }).uncheck();
+  await expect(page.getByRole("checkbox", { name: "記住我的設定" })).toHaveCount(0);
   await button(page, "開始練習").click();
   await expect(page.getByRole("timer")).toBeVisible();
   await page.locator(".option").first().click();
@@ -91,11 +89,44 @@ test("custom time suggestion, immediate feedback, opt out and automatic submissi
   await button(page, "字體大小").click();
   await page.clock.fastForward(61_000);
   await expect(page.locator(".summary")).toContainText("時間到");
-  expect((await read(page)).preferences).toBeNull();
+  expect((await read(page)).preferences?.settings.minutes).toBe(1);
   await page.reload();
   await button(page, "返回首頁").click();
-  await button(page, "自定義練習").click();
-  await expect(button(page, "25")).toHaveAttribute("aria-pressed", "true");
-  await expect(button(page, "不限時")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("checkbox", { name: "記住我的設定" })).not.toBeChecked();
+  await button(page, "自訂練習").click();
+  await expect(button(page, "50")).toHaveAttribute("aria-pressed", "true");
+  await expect(customTime(page)).toHaveValue("1");
+});
+
+test("an existing v2 custom session resumes exactly and new practice uses equivalent subjects",async ({page})=>{
+  const preferences: Preferences = {
+    settings:{sectionIds:["1.7","1.8"],count:15,minutes:30,feedback:"after"},fontSize:"大",
+  };
+  const active = toggleFlag(choose(createCustomSession(preferences),2));
+  const saved = finish({...emptyProgress(), active:createCustomSession(preferences)});
+  const data = {...saved, active, preferences, tasks:[2,10],answered:undefined};
+  await page.addInitScript(({key,raw})=>{
+    if (!localStorage.getItem(key)) localStorage.setItem(key,raw);
+  },{key:STORAGE_KEY,raw:JSON.stringify(data)});
+  await page.goto("/#home");
+  await expect(page.getByRole("timer")).toHaveText(/^(30|29):/);
+  await page.locator(".resume").click();
+  await expect(page.getByRole("radio").nth(1)).toBeChecked();
+  await expect(button(page,"已標記")).toBeVisible();
+  await page.reload();
+  expect((await read(page)).active).toEqual(active);
+  await button(page,"儲存並離開").click();
+  await button(page,"確認離開").click();
+  await button(page,"自訂練習").click();
+  await expect(customCount(page)).toHaveValue("15");
+  await expect(button(page,"30")).toHaveAttribute("aria-pressed","true");
+  await expect(range(page)).toContainText("燙髮與染髮");
+  await button(page,"開始練習").click();
+  await button(page,"放棄並開始").click();
+  const updated = await read(page);
+  expect(updated.active?.settings?.sectionIds).toEqual(["H5"]);
+  expect(updated.active?.fontSize).toBe("大");
+  expect(updated.history).toEqual(saved.history);
+  expect(updated.tasks).toEqual(data.tasks);
+  await page.reload();
+  await expect(page.getByRole("alert").filter({hasText:"無法儲存"})).toHaveCount(0);
 });

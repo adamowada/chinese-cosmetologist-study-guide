@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { audit, byId, forms, waQuestions, practical, glossary, studyCards } from "../lib/bank";
+import source from "../cosmetology-zh.json";
+import supplement from "../washington-supplement.json";
+import { byId, forms, waQuestions, practical, glossary, studyCards } from "../lib/bank";
 import { breakdown, createMock, createDiagnostic, createSession, emptyProgress, finish, prepare, restore, type Session } from "../lib/quiz";
 
 function perfect(s: Session) {
@@ -13,6 +15,9 @@ test("Washington data, exclusions and related content", () => {
   assert.equal(byId.size, 655);
   assert.equal(waQuestions.length, 335);
   assert.equal(new Set(forms.flatMap((f) => f.questionIds)).size, 330);
+  const archive = new Map(source.questions.map((q) => [q.id, q]));
+  const audit = Object.values(supplement.auditGroups).flatMap((group) =>
+    group.ids.map((id) => ({row: archive.get(id)!, group})));
   assert.equal(audit.length,121);
   for (const {row, group} of audit) {
     assert.throws(() => createSession("retry",[row.id]));

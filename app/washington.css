@@ -1,40 +1,35 @@
 html { scroll-padding-bottom: 80px; }
 .guide-name { color: #9f3d5c; font-size: 15px; font-weight: 600; letter-spacing: .1em; margin-bottom: 5px; }
-.wa-hero .exam-meta { margin-block: 15px 10px; }
-.wa-hero p { color: #68565f; font-size: 15px; margin-bottom: 22px; }
-.wa-links { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin: 20px 0 32px; }
-.wa-links button, .form-list button, .weak-link, .word, .hidden-answer {
+.wa-links { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin: 20px 0 32px; }
+.wa-links button, .weak-link, .word, .hidden-answer {
   border: 1px solid var(--color-line); border-radius: 14px; background: white;
 }
-.wa-links button, .form-list button, .weak-link {
+.wa-links button, .weak-link {
   display: flex; align-items: center; gap: 12px; font-weight: 600; padding: 17px 20px;
 }
 .wa-links button svg:first-child { color: var(--color-accent); }
 .wa-links button svg:last-child { width: 18px; color: var(--color-muted); margin-left: auto; }
-.wa-links button:hover, .form-list button[aria-pressed=true], .weak-link:hover, .word[aria-pressed=true] {
+.wa-links button:hover, .weak-link:hover, .word[aria-pressed=true] {
   border-color: #d57593; background: var(--color-blush); color: var(--color-accent);
 }
-.form-list { display: grid; gap: 10px; }
-.form-list button { justify-content: space-between; font-size: 15px; font-weight: 400; }
-.form-list b { font-size: 18px; }
-.topics .category { gap: 10px; }
-.topics .category strong { font-size: 17px; }
-.topics .art { width: 52px; }
 .sheet-check { position: absolute; bottom: -2px; right: 2px; font-size: 12px; }
 .numbers { margin-top: 4px; grid-template-columns: repeat(auto-fill,minmax(44px,1fr)); }
 .numbers button { height: 44px; }
-.time-notice:not(:empty) { margin-top: 8px; font-size: 14px; color: var(--color-bad); }
 .language { margin-top: 18px; }
 .question [lang=en] { line-height: 1.5; }
 .question [lang=zh-Hant] + [lang=en] { margin-top: 5px; font-size: .9em; color: #59525a; }
 .paper-header .outline-btn, .icon-button, .size-trigger, .grid-trigger, .flag-button { min-height: 44px; }
+.paper-select { min-width: 100px; min-height: 44px; font-weight: 500; }
 .reading { overflow-wrap: anywhere; }
 .reading .filters { flex-wrap: wrap; gap: 6px; }
 .reading :is(summary, select, .link, .filters button, .mistake-tags button) { min-height: 44px; cursor: pointer; }
 .reading summary { padding: 8px 0; color: #744258; }
-.reading :is(select, input[type=search]) { min-width: 0; padding: 8px 10px; border: 1px solid #d9cfd5; border-radius: 10px; }
-.reading :is(select, input, summary, a):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.analysis { margin: 20px 0 28px; line-height: 1.8; }
+.paper-select, .reading select { min-width: 0; padding: 8px 10px; border: 1px solid #d9cfd5; border-radius: 10px; }
+.paper-select:focus-visible, .reading :is(select, input, summary, a):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.analysis { margin: 6px 0 16px; line-height: 1.8; }
+.analysis > summary { text-align: center; }
+.analysis[open] { border-bottom: 1px solid var(--color-line); padding-bottom: 12px; }
+.analysis[open] > summary { margin-bottom: 12px; }
 .analysis > p { color: var(--color-muted); font-size: 15px; margin: 6px 0; }
 .analysis h3 { font-weight: 700; font-size: 18px; margin-top: 18px; }
 .weak-link { margin: 8px 0; width: 100%; text-align: left; padding: 12px 14px; font-size: 15px; font-weight: 400; }
@@ -47,40 +42,29 @@ html { scroll-padding-bottom: 80px; }
 .mistake-tags button[aria-pressed=true] { background: var(--color-blush); color: #9d2c53; box-shadow: inset 0 0 0 1px #c55c78; }
 .hidden-answer { padding: 10px 18px; line-height: 1.8; margin: 12px 0; }
 .hidden-answer > summary { font-weight: 600; font-size: 17px; color: var(--color-ink); }
-.hidden-answer summary span { color: var(--color-accent); display: block; font-size: 14px; }
+.hidden-answer > summary span { color: var(--color-accent); display: block; font-size: 14px; }
 .hidden-answer .review-item { border: none; padding: 0; }
 .task { cursor: pointer; display: flex; gap: 12px; align-items: center; padding: 15px 4px; border-bottom: 1px solid var(--color-line); }
 .task input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--color-accent); }
 .word { min-height: 115px; padding: 12px; font-size: 18px; }
-.audit-controls { margin-block: 16px; display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
 @media (max-width: 739px) {
   .guide-name { font-size: 13px; }
   .wa-links { gap: 8px; margin: 12px 0 24px; }
-  .wa-links button { flex-direction: column; padding: 12px 3px; gap: 7px; font-size: 14px; }
+  .wa-links button { justify-content: center; padding: 15px 3px; gap: 9px; font-size: 16px; }
   .wa-links button svg:last-child { display: none; }
-  .topics .category { flex-direction: column; align-items: start; padding: 12px; gap: 6px; }
-  .topics .category strong { font-size: 16px; }
-  .wa-hero p { max-width: 52%; font-size: 13px; line-height: 1.6; margin-bottom: 10px; }
-  .wa-hero .exam-meta { margin-block: 10px; }
-  .wa-hero .hero-art { background-position: 42% 50%; }
-  .wa-hero h1 { font-size: clamp(24px, 6.7vw, 36px); }
-  .form-list button { padding: 14px 9px; gap: 5px; font-size: 14px; }
-  .audit-controls { grid-template-columns: 1fr 1fr; }
-  .audit-controls input { grid-column: 1/-1; }
   .reading .filters button { padding-inline: 10px; font-size: 14px; }
   .weak-link { padding: 10px; font-size: 14px; gap: 6px; }
 }
 @media (max-width: 365px) {
   .paper-header { gap: 3px; }
   .paper-header h1 { font-size: 15px; }
-  .wa-hero p { max-width: 58%; }
-  .topics .category strong { font-size: 14px; }
-  .wa-hero .hero-action { gap: 9px; }
 }
 @media (min-width:740px) and (max-width:920px) {
   .navigation { gap: 24px; }
   .navigation button { font-size: 16px; }
-  .topics .category { padding-inline: 10px; }
-  .topics .art { width: 42px; }
-  .topics .category strong { font-size: 16px; }
+}
+.reading .result-filters { gap: 3px; }
+@media (max-width: 399px) {
+  .reading .result-filters button { padding-inline: 7px; }
+  .review-item > div:first-child { gap: 6px; }
 }

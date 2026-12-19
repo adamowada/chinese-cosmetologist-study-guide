@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight, CircleCheck, CircleX, Clock3, Flag, LayoutGrid } from "lucide-react";
-import { byId, sectionName } from "../lib/bank";
-import { choose, clock, immediateFeedback, move, titleOf, toggleFlag, type Language, type Session } from "../lib/quiz";
+import { ArrowLeft, ChevronLeft, ChevronRight, CircleCheck, CircleX, Flag, LayoutGrid } from "lucide-react";
+import { byId } from "../lib/bank";
+import { choose, immediateFeedback, move, titleOf, toggleFlag, type Language, type Session } from "../lib/quiz";
 import { FontPicker } from "./customize";
-import { Modal, ProgressBar } from "./shared";
+import { Countdown, Modal, ProgressBar } from "./shared";
 
 function Grid({ session: s, go }: { session: Session; go: (i: number) => void }) {
   const grid = useRef<HTMLDivElement>(null);
@@ -38,13 +38,12 @@ function Grid({ session: s, go }: { session: Session; go: (i: number) => void })
 
 interface Props {
   session: Session;
-  seconds: number | null;
   update: (s: Session) => void;
   submit: () => void;
   leave: () => void;
 }
 
-export function Paper({ session: s, seconds, update, submit, leave }: Props) {
+export function Paper({ session: s, update, submit, leave }: Props) {
   const [modal, setModal] = useState<"submit" | "grid" | "leave" | "font" | null>(null);
   const total = s.ids.length;
   const id = s.ids[s.index];
@@ -60,22 +59,35 @@ export function Paper({ session: s, seconds, update, submit, leave }: Props) {
     focus.current?.focus({ preventScroll: true });
     window.scrollTo(0,0);
   }, [s.index]);
-  const warning = seconds !== null && seconds > 0 && seconds <= 600
-    ? seconds <= 60 ? "剩餘時間不超過 1 分鐘" : "剩餘時間不超過 10 分鐘" : "";
   const reveal = immediateFeedback(s) && picked !== undefined;
-  const submitLabel = exam ? "交卷" : "結束練習";
+  const feedback = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (reveal) feedback.current?.scrollIntoView({block:"nearest"});
+  }, [reveal, s.index]);
+  const submitLabel = exam || !immediateFeedback(s) ? "交卷" : "結束練習";
   const close = () => setModal(null);
   function go(index: number) {
     update(move(s, index));
     close();
     window.scrollTo(0, 0);
   }
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 960px)");
+    const resize = () => {
+      setWide(media.matches);
+      if (media.matches) setModal((value) => value === "grid" ? null : value);
+    };
+    resize();
+    media.addEventListener("change", resize);
+    return () => media.removeEventListener("change", resize);
+  }, []);
   const grid = <Grid session={s} go={go}/>;
   return <>
     <header className="site-header">
       <div className="wrap paper-header">
         <button className="quiet flex items-center gap-2" onClick={() => setModal("leave")}>
-          <ArrowLeft size={20}/><span className="hidden sm:inline">保存並</span>退出
+          <ArrowLeft size={20}/><span><span className="hidden sm:inline">儲存並</span>離開</span>
         </button>
         <h1 className="font-bold">{titleOf(s)}</h1>
         <div className="paper-tools">
@@ -88,24 +100,18 @@ export function Paper({ session: s, seconds, update, submit, leave }: Props) {
       <div className="min-w-0">
         <div className="flex items-center justify-between gap-2">
           <span className="text-muted">已答 <b className="text-ink">{count}</b> / {total} 題</span>
-          {seconds !== null && <span className={`timer ${seconds <= 300 ? "urgent" : ""}`} role="timer">
-            <Clock3 size={20}/> <span>剩餘時間</span>{clock(seconds)}
-          </span>}
+          {s.deadline && <Countdown deadline={s.deadline} warnings/>}
           <button className="grid-trigger link" onClick={() => setModal("grid")}><LayoutGrid size={18}/>答題卡</button>
         </div>
         <ProgressBar count={count} total={total}/>
-        <p className="time-notice" role="status">{warning}</p>
         {s.mode === "diagnostic" && <div className="segments language" role="group" aria-label="題目語言">
           {(["中文","English","中英對照"] as Language[]).map((language) => <button key={language} aria-pressed={lang === language} onClick={() => update({...s,language})}>{language}</button>)}
         </div>}
         <article className="question" data-size={s.fontSize} aria-label={`第 ${s.index + 1} 題`}>
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-3">
-              <b className="text-accent">第 {s.index + 1} / {total} 題</b>
-              <span className="tag">{exam || s.mode === "practice" ? "單選題" : sectionName(q.section)}</span>
-            </div>
+            <b className="text-accent">第 {s.index + 1} / {total} 題</b>
             <button aria-pressed={flagged} className="flag-button" onClick={() => update(toggleFlag(s))}>
-              <Flag size={18} fill={flagged ? "currentColor" : "none"}/>{flagged ? "已標記" : "標記複查"}
+              <Flag size={18} fill={flagged ? "currentColor" : "none"}/>{flagged ? "已標記" : "標記"}
             </button>
           </div>
           <h2 id="prompt" ref={focus} tabIndex={-1}>
@@ -138,9 +144,9 @@ export function Paper({ session: s, seconds, update, submit, leave }: Props) {
               </button>;
             })}
           </div>
-          {reveal && <div role="status" className="feedback">
+          {reveal && <div ref={feedback} role="status" className="feedback">
             <b className={picked === q.answer ? "text-good" : "text-bad"}>{picked === q.answer ? "回答正確" : "回答錯誤"}</b>
-            <span>　正確答案為 {q.answer}．{q.options[q.answer - 1]}</span>
+            {picked !== q.answer && <span>　正確答案為 {q.answer}．{q.options[q.answer - 1]}</span>}
             {q.note && <p className="mt-2 text-muted" lang="zh-Hant">{q.note}</p>}
           </div>}
         </article>
@@ -153,30 +159,29 @@ export function Paper({ session: s, seconds, update, submit, leave }: Props) {
           </button>
         </div>
       </div>
-      <aside className="grid-panel">
+      {wide && <aside className="grid-panel">
         <h2 className="mb-4 text-xl font-bold">答題卡</h2>
         {grid}
-      </aside>
+      </aside>}
     </main>
     {modal === "grid" && <Modal title="答題卡" close={close}>{grid}</Modal>}
     {modal === "font" && <Modal title="字體大小" close={close}>
       <FontPicker value={s.fontSize ?? "标准"} change={(fontSize) => { update({ ...s, fontSize }); close(); }}/>
     </Modal>}
     {modal === "submit" && <Modal title={`確認${submitLabel}？`} close={close}>
-      <p className="leading-8">共 {total} 題，已答 {count} 題，標記 {s.flags.length} 題。
-        {count < total && <b className="block text-accent">還有 {total - count} 題未作答，未答題將不得分。</b>}
-        提交後可查看成績與答案。</p>
+      <p className="leading-8">已答 {count} / {total} 題{s.flags.length > 0 && ` · 已標記 ${s.flags.length} 題`}
+        {count < total && <b className="block text-accent">還有 {total - count} 題未作答。</b>}</p>
       <div className="modal-actions">
         <button className="outline-btn" onClick={close}>繼續答題</button>
         <button className="primary" onClick={submit}>確認提交</button>
       </div>
     </Modal>}
-    {modal === "leave" && <Modal title="退出答題？" close={close}>
-      <p className="leading-8">可從首頁繼續本次{exam ? "考試" : "練習"}。
-        {s.deadline !== null && "退出後仍會計時，到時自動提交。"}</p>
+    {modal === "leave" && <Modal title="離開答題？" close={close}>
+      <p className="leading-8">可稍後繼續作答。
+        {s.deadline !== null && "離開後仍會計時。"}</p>
       <div className="modal-actions">
         <button className="outline-btn" onClick={close}>繼續答題</button>
-        <button className="primary" onClick={leave}>確認退出</button>
+        <button className="primary" onClick={leave}>確認離開</button>
       </div>
     </Modal>}
   </>;

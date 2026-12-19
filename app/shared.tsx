@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
-import { X } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Clock3, X } from "lucide-react";
+import { clock } from "../lib/quiz";
 import Image from "next/image";
 
 export function Brand({ home }: { home: () => void }) {
@@ -40,4 +41,25 @@ export function ProgressBar({ count, total }: { count: number; total: number }) 
     aria-valuenow={count} aria-valuemax={total}>
     <div style={{ width: `${count / total * 100}%` }} />
   </div>;
+}
+
+// Keep the once-a-second updates local, including while the paper is off screen.
+export function Countdown({ deadline, warnings = false }: { deadline: number; warnings?: boolean }) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const refresh = () => setNow(Date.now());
+    const timer = window.setInterval(refresh, 1000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [deadline]);
+  const seconds = Math.max(0, Math.ceil((deadline - now) / 1000));
+  return <span className={`timer ${seconds <= 300 ? "urgent" : seconds <= 600 ? "soon" : ""}`}>
+    <Clock3 size={19}/> <span>剩餘時間</span><b role="timer" aria-label="剩餘時間">{clock(seconds)}</b>
+    {warnings && <small className="sr-only" role="status">
+      {seconds <= 60 ? "剩餘時間不超過 1 分鐘" : seconds <= 600 ? "剩餘時間不超過 10 分鐘" : ""}
+    </small>}
+  </span>;
 }
