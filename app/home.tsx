@@ -55,7 +55,7 @@ export function Landing({ start, resume, progress, categoriesOnly }: Launcher & 
     {!categoriesOnly && <section className="hero">
       <div className="hero-art" aria-hidden/>
       <div className="relative">
-        <h1>美容美发模拟考试</h1>
+        <h1>美容美发备考指南</h1>
         <div className="exam-meta">
           <span><FileText/>{EXAM_SIZE} 道题</span>
           <span><Clock3/>{EXAM_MINUTES} 分钟</span>
