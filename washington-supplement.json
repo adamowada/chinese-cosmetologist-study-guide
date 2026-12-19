@@ -1,0 +1,3542 @@
+{
+  "version": "wa-2026-12-18.1",
+  "basePdfSha256": "4452b04bbdabcb2bfc2604defd359f22aeda4a58bd7ffba812abacd88a97cddd",
+  "exam": "Washington Cosmetologist • Hair Design Written",
+  "reviewDate": "2026-12-18",
+  "topics": {
+    "S1": "感染防護與安全",
+    "S2": "人體、頭髮與頭皮",
+    "S3": "基礎化學",
+    "H1": "諮詢與紀錄",
+    "H2": "工具、設備與用品",
+    "H3": "洗護與頭皮護理",
+    "H4": "剪髮、造型與接髮",
+    "H5": "化學服務"
+  },
+  "pdfIdsByTopic": {
+    "S1": [
+      "1.3.43",
+      "1.4.14",
+      "1.9.15",
+      "1.9.16",
+      "1.10.1",
+      "1.10.2",
+      "1.10.3",
+      "1.10.4",
+      "1.10.5",
+      "1.10.7",
+      "1.10.14",
+      "1.10.28",
+      "1.10.46",
+      "1.10.48",
+      "1.10.50",
+      "1.10.62"
+    ],
+    "S2": [
+      "1.1.13",
+      "1.1.15",
+      "1.1.16",
+      "1.1.17",
+      "1.1.18",
+      "1.1.24",
+      "1.1.25",
+      "1.1.26",
+      "1.1.27",
+      "1.1.36",
+      "1.1.37",
+      "1.1.42",
+      "1.1.45",
+      "1.1.48",
+      "1.1.51",
+      "1.1.52",
+      "1.1.59",
+      "1.1.65",
+      "1.1.66",
+      "1.1.67",
+      "1.1.68",
+      "1.1.69",
+      "1.1.70",
+      "1.2.1",
+      "1.2.2",
+      "1.2.3",
+      "1.2.6",
+      "1.2.7",
+      "1.2.8",
+      "1.2.9",
+      "1.2.10",
+      "1.2.11",
+      "1.2.13",
+      "1.2.15",
+      "1.2.16",
+      "1.2.18",
+      "1.2.20",
+      "1.2.22",
+      "1.2.24",
+      "1.2.25",
+      "1.2.26",
+      "1.2.29",
+      "1.2.30",
+      "1.2.31",
+      "1.2.32",
+      "1.2.34",
+      "1.2.35",
+      "1.2.36",
+      "1.2.37",
+      "1.2.38",
+      "1.2.42",
+      "1.2.44",
+      "1.2.45",
+      "1.2.48",
+      "1.2.49",
+      "1.2.50",
+      "1.2.54",
+      "1.2.55",
+      "1.2.56",
+      "1.2.58",
+      "1.2.59",
+      "1.2.60",
+      "1.2.62",
+      "1.2.63",
+      "1.2.65",
+      "1.2.67",
+      "1.2.68",
+      "1.2.70",
+      "1.2.71",
+      "1.2.76",
+      "1.2.78",
+      "1.2.80",
+      "1.2.81",
+      "1.2.82",
+      "1.2.87",
+      "1.2.89",
+      "1.12.3",
+      "1.12.4",
+      "1.12.15",
+      "1.12.21",
+      "1.12.23"
+    ],
+    "S3": [
+      "1.3.30",
+      "1.3.33",
+      "1.3.39",
+      "1.4.28",
+      "1.4.31",
+      "1.4.39",
+      "1.7.2",
+      "1.7.8",
+      "1.7.14",
+      "1.7.20",
+      "1.7.23",
+      "1.7.95",
+      "1.7.96",
+      "1.8.5",
+      "1.8.15",
+      "1.8.17",
+      "1.8.19",
+      "1.8.21",
+      "1.8.28",
+      "1.8.31",
+      "1.9.30"
+    ],
+    "H1": [
+      "1.2.21",
+      "1.2.83",
+      "1.4.86",
+      "1.6.11",
+      "1.7.22",
+      "1.7.70",
+      "1.8.20",
+      "1.8.40",
+      "1.8.44",
+      "1.8.53",
+      "1.8.54"
+    ],
+    "H2": [
+      "1.3.1",
+      "1.3.4",
+      "1.3.6",
+      "1.3.9",
+      "1.3.10",
+      "1.3.11",
+      "1.3.13",
+      "1.3.18",
+      "1.3.20",
+      "1.3.21",
+      "1.3.22",
+      "1.3.23",
+      "1.3.25",
+      "1.3.28",
+      "1.3.29",
+      "1.3.31",
+      "1.3.47",
+      "1.3.49",
+      "1.4.52",
+      "1.6.7",
+      "1.6.29"
+    ],
+    "H3": [
+      "1.2.88",
+      "1.2.91",
+      "1.4.4",
+      "1.4.6",
+      "1.4.9",
+      "1.4.10",
+      "1.4.12",
+      "1.4.15",
+      "1.4.17",
+      "1.4.18",
+      "1.4.20",
+      "1.4.23",
+      "1.4.27",
+      "1.4.32",
+      "1.4.34",
+      "1.4.38",
+      "1.4.46",
+      "1.4.51",
+      "1.4.59",
+      "1.4.60",
+      "1.4.61",
+      "1.4.62",
+      "1.4.67",
+      "1.4.69",
+      "1.4.70",
+      "1.4.76",
+      "1.4.77",
+      "1.4.78",
+      "1.4.80",
+      "1.4.84"
+    ],
+    "H4": [
+      "1.3.35",
+      "1.3.36",
+      "1.3.38",
+      "1.6.1",
+      "1.6.3",
+      "1.6.4",
+      "1.6.5",
+      "1.6.6",
+      "1.6.10",
+      "1.6.12",
+      "1.6.23",
+      "1.6.24",
+      "1.6.25",
+      "1.6.26",
+      "1.6.30",
+      "1.6.31",
+      "1.6.32",
+      "1.6.33",
+      "1.6.34",
+      "1.6.36",
+      "1.6.38",
+      "1.6.40",
+      "1.6.41",
+      "1.6.42",
+      "1.6.44",
+      "1.6.46",
+      "1.6.47",
+      "1.6.48",
+      "1.6.49",
+      "1.6.61",
+      "1.6.69",
+      "1.6.71",
+      "1.6.74",
+      "1.13.5",
+      "1.13.7",
+      "1.13.8",
+      "1.13.13",
+      "1.13.14",
+      "1.13.15",
+      "1.13.16",
+      "1.13.17"
+    ],
+    "H5": [
+      "1.5.1",
+      "1.7.4",
+      "1.7.5",
+      "1.7.15",
+      "1.7.16",
+      "1.7.19",
+      "1.7.26",
+      "1.7.27",
+      "1.7.28",
+      "1.7.32",
+      "1.7.34",
+      "1.7.36",
+      "1.7.37",
+      "1.7.38",
+      "1.7.39",
+      "1.7.40",
+      "1.7.41",
+      "1.7.42",
+      "1.7.43",
+      "1.7.44",
+      "1.7.45",
+      "1.7.49",
+      "1.7.50",
+      "1.7.51",
+      "1.7.52",
+      "1.7.57",
+      "1.7.65",
+      "1.7.67",
+      "1.7.73",
+      "1.7.86",
+      "1.7.87",
+      "1.7.89",
+      "1.7.90",
+      "1.7.91",
+      "1.7.94",
+      "1.7.97",
+      "1.8.2",
+      "1.8.3",
+      "1.8.10",
+      "1.8.16",
+      "1.8.23",
+      "1.8.24",
+      "1.8.25",
+      "1.8.26",
+      "1.8.30",
+      "1.8.32",
+      "1.8.38",
+      "1.8.45",
+      "1.8.46",
+      "1.8.47",
+      "1.8.48",
+      "1.8.56",
+      "1.8.57",
+      "1.8.59"
+    ]
+  },
+  "forms": [
+    {
+      "id": "A",
+      "questionIds": [
+        "1.1.36",
+        "1.9.16",
+        "1.4.32",
+        "1.10.28",
+        "1.1.52",
+        "1.8.10",
+        "1.2.6",
+        "1.1.48",
+        "1.2.34",
+        "1.6.23",
+        "1.7.57",
+        "1.2.1",
+        "1.2.31",
+        "1.1.65",
+        "1.2.71",
+        "1.6.24",
+        "1.3.49",
+        "WA-42",
+        "1.2.22",
+        "1.6.47",
+        "WA-35",
+        "WA-34",
+        "1.6.29",
+        "1.3.10",
+        "1.4.38",
+        "1.7.34",
+        "1.1.70",
+        "1.8.59",
+        "1.1.69",
+        "1.7.44",
+        "WA-01",
+        "1.7.43",
+        "WA-45",
+        "1.6.46",
+        "1.8.2",
+        "1.2.11",
+        "1.6.34",
+        "1.4.34",
+        "WA-05",
+        "1.10.14",
+        "1.8.46",
+        "WA-07",
+        "1.2.15",
+        "1.4.86",
+        "WA-39",
+        "1.6.4",
+        "1.7.27",
+        "1.12.4",
+        "1.6.49",
+        "1.10.5",
+        "1.4.28",
+        "WA-14",
+        "1.10.62",
+        "1.4.76",
+        "1.12.3",
+        "1.7.41",
+        "WA-16",
+        "1.7.23",
+        "1.8.30",
+        "1.7.38",
+        "1.6.71",
+        "1.2.58",
+        "WA-32",
+        "1.7.45",
+        "1.7.51",
+        "1.3.30",
+        "1.7.22",
+        "1.8.44",
+        "WA-23",
+        "1.3.18",
+        "1.7.4",
+        "WA-52",
+        "1.1.68",
+        "1.4.39",
+        "1.4.18",
+        "1.1.16",
+        "1.7.86",
+        "1.7.8",
+        "WA-27",
+        "1.2.18",
+        "1.6.1",
+        "1.6.36",
+        "WA-21",
+        "WA-51",
+        "1.3.31",
+        "1.6.26",
+        "1.8.3",
+        "1.3.21",
+        "WA-18",
+        "1.2.29",
+        "1.1.17",
+        "1.3.22",
+        "1.6.33",
+        "1.2.45",
+        "1.7.20",
+        "1.4.67",
+        "1.8.5",
+        "1.2.60",
+        "1.7.70",
+        "1.10.2",
+        "1.6.38",
+        "1.2.89",
+        "1.2.88",
+        "1.4.69",
+        "1.6.5",
+        "1.7.28",
+        "WA-54",
+        "1.4.61",
+        "1.2.68",
+        "1.4.9"
+      ],
+      "pilotIds": [
+        "WA-21",
+        "1.2.31",
+        "1.2.60",
+        "1.7.22",
+        "WA-35",
+        "1.4.34",
+        "WA-45",
+        "1.8.10",
+        "1.6.46",
+        "1.6.38"
+      ]
+    },
+    {
+      "id": "B",
+      "questionIds": [
+        "WA-12",
+        "WA-58",
+        "1.2.8",
+        "1.3.6",
+        "1.7.14",
+        "1.1.26",
+        "1.2.76",
+        "1.2.25",
+        "1.4.51",
+        "WA-24",
+        "WA-31",
+        "1.2.30",
+        "1.8.16",
+        "1.7.32",
+        "1.3.25",
+        "1.4.78",
+        "1.8.38",
+        "1.2.26",
+        "WA-46",
+        "1.4.62",
+        "1.2.42",
+        "1.6.48",
+        "1.4.4",
+        "1.2.82",
+        "1.6.69",
+        "1.4.14",
+        "1.10.1",
+        "1.7.49",
+        "1.12.21",
+        "1.6.7",
+        "1.8.23",
+        "1.4.10",
+        "1.4.77",
+        "1.1.37",
+        "1.8.53",
+        "1.13.14",
+        "1.2.56",
+        "1.8.19",
+        "1.2.36",
+        "1.3.13",
+        "WA-11",
+        "1.1.18",
+        "WA-02",
+        "1.8.28",
+        "1.2.78",
+        "1.7.5",
+        "1.2.67",
+        "WA-03",
+        "1.6.31",
+        "1.10.46",
+        "1.6.41",
+        "1.2.80",
+        "WA-37",
+        "1.4.23",
+        "1.3.33",
+        "1.2.13",
+        "WA-36",
+        "1.2.81",
+        "1.4.20",
+        "WA-28",
+        "1.3.36",
+        "1.13.5",
+        "1.1.27",
+        "1.7.37",
+        "1.8.56",
+        "1.8.31",
+        "1.4.70",
+        "1.13.17",
+        "1.2.35",
+        "1.6.30",
+        "WA-59",
+        "1.6.12",
+        "1.7.42",
+        "1.10.48",
+        "1.5.1",
+        "1.2.24",
+        "WA-15",
+        "1.3.20",
+        "WA-47",
+        "1.7.40",
+        "WA-22",
+        "1.2.38",
+        "WA-44",
+        "WA-56",
+        "WA-49",
+        "WA-55",
+        "WA-50",
+        "1.2.49",
+        "1.3.38",
+        "1.7.65",
+        "1.7.67",
+        "1.3.9",
+        "1.7.2",
+        "1.3.23",
+        "1.8.47",
+        "1.2.10",
+        "WA-29",
+        "1.6.25",
+        "1.9.30",
+        "1.4.12",
+        "1.1.15",
+        "1.2.50",
+        "1.6.6",
+        "WA-13",
+        "1.2.83",
+        "1.2.59",
+        "1.2.2",
+        "1.8.20",
+        "1.7.97",
+        "1.10.4"
+      ],
+      "pilotIds": [
+        "1.2.10",
+        "1.2.35",
+        "1.2.67",
+        "1.2.83",
+        "WA-37",
+        "1.4.70",
+        "1.6.48",
+        "1.5.1",
+        "WA-47",
+        "1.6.31"
+      ]
+    },
+    {
+      "id": "C",
+      "questionIds": [
+        "1.7.16",
+        "1.2.70",
+        "1.12.23",
+        "1.1.59",
+        "WA-20",
+        "WA-48",
+        "1.4.59",
+        "1.2.54",
+        "1.2.62",
+        "WA-43",
+        "1.1.67",
+        "WA-57",
+        "1.6.40",
+        "1.4.31",
+        "1.8.15",
+        "1.7.26",
+        "1.13.8",
+        "1.7.91",
+        "1.7.19",
+        "1.4.84",
+        "1.2.63",
+        "1.6.3",
+        "1.7.15",
+        "1.4.46",
+        "1.8.54",
+        "1.6.44",
+        "WA-41",
+        "WA-19",
+        "1.7.36",
+        "1.6.11",
+        "WA-09",
+        "1.13.16",
+        "WA-33",
+        "1.2.16",
+        "1.8.45",
+        "1.1.42",
+        "1.6.10",
+        "1.2.87",
+        "WA-17",
+        "WA-06",
+        "1.3.4",
+        "1.9.15",
+        "1.2.32",
+        "1.10.50",
+        "1.8.40",
+        "1.4.17",
+        "1.8.17",
+        "1.1.25",
+        "1.2.48",
+        "1.4.52",
+        "1.7.87",
+        "1.7.95",
+        "1.3.29",
+        "1.2.20",
+        "1.6.32",
+        "1.1.24",
+        "1.3.35",
+        "1.7.89",
+        "1.8.26",
+        "1.10.7",
+        "1.12.15",
+        "WA-30",
+        "WA-08",
+        "1.1.13",
+        "1.6.74",
+        "WA-40",
+        "1.1.66",
+        "1.3.39",
+        "1.7.50",
+        "1.4.27",
+        "1.8.32",
+        "1.4.80",
+        "1.4.60",
+        "WA-10",
+        "1.2.3",
+        "1.4.6",
+        "1.1.51",
+        "1.2.9",
+        "1.8.57",
+        "1.2.44",
+        "1.8.25",
+        "1.2.21",
+        "1.10.3",
+        "WA-04",
+        "1.7.96",
+        "1.3.1",
+        "1.1.45",
+        "1.2.7",
+        "1.3.47",
+        "1.13.7",
+        "1.7.73",
+        "1.13.13",
+        "WA-26",
+        "1.2.55",
+        "1.8.21",
+        "1.7.90",
+        "1.2.37",
+        "1.2.65",
+        "WA-38",
+        "1.7.94",
+        "1.8.48",
+        "1.13.15",
+        "1.4.15",
+        "1.3.43",
+        "1.6.42",
+        "1.7.52",
+        "1.6.61",
+        "WA-60",
+        "1.3.11",
+        "1.3.28"
+      ],
+      "pilotIds": [
+        "1.1.45",
+        "1.2.9",
+        "1.2.62",
+        "WA-33",
+        "1.3.28",
+        "1.4.15",
+        "1.6.44",
+        "1.8.25",
+        "1.13.15",
+        "1.8.57"
+      ]
+    }
+  ],
+  "diagnostic": {
+    "filter": {
+      "origin": "new"
+    },
+    "questionCount": 60,
+    "science": 27,
+    "services": 33,
+    "practiceMinutes": 49,
+    "scoreAll": true,
+    "questionIds": [
+      "WA-01",
+      "WA-53",
+      "WA-33",
+      "WA-24",
+      "WA-04",
+      "WA-08",
+      "WA-20",
+      "WA-23",
+      "WA-02",
+      "WA-42",
+      "WA-49",
+      "WA-31",
+      "WA-09",
+      "WA-38",
+      "WA-44",
+      "WA-18",
+      "WA-52",
+      "WA-14",
+      "WA-36",
+      "WA-29",
+      "WA-27",
+      "WA-37",
+      "WA-07",
+      "WA-21",
+      "WA-40",
+      "WA-45",
+      "WA-28",
+      "WA-50",
+      "WA-47",
+      "WA-48",
+      "WA-39",
+      "WA-15",
+      "WA-54",
+      "WA-60",
+      "WA-35",
+      "WA-12",
+      "WA-43",
+      "WA-57",
+      "WA-25",
+      "WA-22",
+      "WA-05",
+      "WA-55",
+      "WA-34",
+      "WA-51",
+      "WA-30",
+      "WA-56",
+      "WA-26",
+      "WA-03",
+      "WA-58",
+      "WA-17",
+      "WA-11",
+      "WA-59",
+      "WA-16",
+      "WA-46",
+      "WA-06",
+      "WA-32",
+      "WA-41",
+      "WA-10",
+      "WA-13",
+      "WA-19"
+    ]
+  },
+  "mock": {
+    "minutes": 90,
+    "scored": {
+      "science": 45,
+      "services": 55
+    },
+    "extraUnscored": 10
+  },
+  "auditGroups": {
+    "Low priority": {
+      "action": "skip",
+      "why": "The exact premise is obsolete, weak or peripheral to the written outline.",
+      "reviewZh": "題目過時、證據薄弱或離筆試重點較遠。",
+      "relatedPracticeIds": [],
+      "ids": [
+        "1.1.12",
+        "1.1.41",
+        "1.4.49",
+        "1.4.73",
+        "1.4.82",
+        "1.10.36",
+        "1.12.10",
+        "1.12.12"
+      ]
+    },
+    "Anatomy background": {
+      "action": "review",
+      "why": "Background only. Prioritize scalp structure, signs of disorders, head muscles, nerves and circulation.",
+      "reviewZh": "先學頭皮構造、常見異常、頭部肌肉、神經和循環。",
+      "relatedPracticeIds": [],
+      "ids": [
+        "1.1.19",
+        "1.1.49",
+        "1.1.54",
+        "1.2.33",
+        "1.2.39",
+        "1.2.47",
+        "1.12.1",
+        "1.12.8",
+        "1.12.13",
+        "1.12.16",
+        "1.12.17"
+      ]
+    },
+    "Hair structure and assessment": {
+      "action": "replace",
+      "why": "Learn cuticle, pigment, density and elasticity through client observations instead of brittle numeric cutoffs.",
+      "reviewZh": "學毛鱗片、黑色素、髮量密度和彈性，練習從顧客髮況判讀。",
+      "relatedPracticeIds": [
+        "WA-20",
+        "WA-21",
+        "WA-22",
+        "WA-23"
+      ],
+      "ids": [
+        "1.2.5",
+        "1.2.27",
+        "1.2.75",
+        "1.2.79"
+      ]
+    },
+    "Heat safety": {
+      "action": "replace",
+      "why": "Focus on heat setting and controlling damage. The keyed distance or temperature is unreliable as a universal limit.",
+      "reviewZh": "看髮況調整溫度，避免高熱長時間停留。",
+      "relatedPracticeIds": [
+        "WA-47",
+        "WA-48"
+      ],
+      "ids": [
+        "1.2.86",
+        "1.3.26"
+      ]
+    },
+    "Color consultation": {
+      "action": "replace",
+      "why": "Replace universal washing and product advice with hair history, contraindications, product instructions and strand tests.",
+      "reviewZh": "先確認染燙史、髮質及頭皮狀況，分清皮膚測試與髮束測試。",
+      "relatedPracticeIds": [
+        "WA-28",
+        "WA-29",
+        "WA-30",
+        "WA-31",
+        "WA-32",
+        "WA-33",
+        "WA-34",
+        "WA-59"
+      ],
+      "ids": [
+        "1.3.17",
+        "1.8.41",
+        "1.8.42",
+        "1.8.43",
+        "1.8.49",
+        "1.8.52"
+      ]
+    },
+    "Tools and technique": {
+      "action": "review",
+      "why": "The broad technique is relevant. Skip the exact voltage, force, damaged fractions or fragment. Practice equipment safety, massage and sectioning.",
+      "reviewZh": "保留工具安全、頭皮按摩和分區觀念，跳過地區電壓、固定力道和殘缺字句。",
+      "relatedPracticeIds": [],
+      "ids": [
+        "1.3.27",
+        "1.4.72",
+        "1.4.88",
+        "1.5.2",
+        "1.6.64"
+      ]
+    },
+    "Shampooing": {
+      "action": "replace",
+      "why": "Use client condition, comfort and product directions to guide washing. Avoid universal counts and durations.",
+      "reviewZh": "依頭皮、髮質和使用說明選洗髮方式，注意水溫與舒適度。",
+      "relatedPracticeIds": [
+        "WA-41",
+        "WA-42",
+        "WA-43"
+      ],
+      "ids": [
+        "1.4.21",
+        "1.4.56",
+        "1.4.57"
+      ]
+    },
+    "pH and conditioners": {
+      "action": "replace",
+      "why": "Use relative pH, purpose and ingredient function. Avoid a single ideal pH or a disinfectant claim.",
+      "reviewZh": "學酸鹼刻度、護髮品的作用與用途，不背單一理想數字。",
+      "relatedPracticeIds": [
+        "WA-24",
+        "WA-25",
+        "WA-44"
+      ],
+      "ids": [
+        "1.4.37",
+        "1.4.68",
+        "1.4.91"
+      ]
+    },
+    "Repeated item": {
+      "action": "duplicate",
+      "why": "Follow the disposition of duplicateOf. This copy adds no new coverage.",
+      "reviewZh": "重複題，請看原題的複習建議。",
+      "relatedPracticeIds": [],
+      "ids": [
+        "1.4.47",
+        "1.7.46b",
+        "1.7.80",
+        "1.8.11",
+        "1.8.13",
+        "1.8.14",
+        "1.8.33",
+        "1.8.35",
+        "1.8.36",
+        "1.10.10",
+        "1.10.11",
+        "1.10.63"
+      ]
+    },
+    "Taiwan context": {
+      "action": "skip",
+      "why": "Local advertising, classification, labeling or customs. Do not transfer the key to a Washington exam.",
+      "reviewZh": "台灣分類、標示或習慣，無須為華州筆試背誦。",
+      "relatedPracticeIds": [],
+      "ids": [
+        "1.4.54",
+        "1.9.1",
+        "1.9.2",
+        "1.9.5",
+        "1.9.6",
+        "1.9.7",
+        "1.9.8",
+        "1.9.9",
+        "1.9.12",
+        "1.9.13",
+        "1.9.14",
+        "1.9.17",
+        "1.9.18",
+        "1.9.19",
+        "1.9.20",
+        "1.9.21",
+        "1.9.22",
+        "1.9.23",
+        "1.9.24",
+        "1.9.25",
+        "1.9.26",
+        "1.9.27",
+        "1.9.28"
+      ]
+    },
+    "Chemical services": {
+      "action": "replace",
+      "why": "A single recipe cannot cover every system. Practice chemical compatibility, product directions and when to defer.",
+      "reviewZh": "先查產品系統、相容性、說明和安全資料表，避免把單一配方套用到所有產品。",
+      "relatedPracticeIds": [
+        "WA-27",
+        "WA-55",
+        "WA-56",
+        "WA-57",
+        "WA-60"
+      ],
+      "ids": [
+        "1.7.10",
+        "1.7.11",
+        "1.7.18",
+        "1.7.25",
+        "1.7.33",
+        "1.7.83",
+        "1.7.92",
+        "1.7.93",
+        "1.9.10"
+      ]
+    },
+    "Sequence of services": {
+      "action": "replace",
+      "why": "Direction matters. Learn the FDA advice for dye after other treatments. Do not reverse it or infer a universal interval.",
+      "reviewZh": "辨別先燙後染和先染後燙，不能把等待時間反過來套用。",
+      "relatedPracticeIds": [
+        "WA-58"
+      ],
+      "ids": [
+        "1.7.84",
+        "1.9.3",
+        "1.9.29"
+      ]
+    },
+    "Exposure and infection": {
+      "action": "replace",
+      "why": "Study precautions for every client and the Washington blood exposure sequence. A nail-service setting can still test a transferable skill.",
+      "reviewZh": "所有顧客都要做好防護。遇到出血先停止服務，再戴手套。",
+      "relatedPracticeIds": [
+        "WA-08",
+        "WA-09",
+        "WA-10",
+        "WA-11"
+      ],
+      "ids": [
+        "1.10.8",
+        "1.11.16"
+      ]
+    },
+    "Disinfection": {
+      "action": "replace",
+      "why": "Replace fixed recipes and times with equipment-specific cleaning, the EPA label, contact time and Washington rules.",
+      "reviewZh": "按器具選方法，按標籤看濃度和接觸時間。另學華州的毛巾洗滌規定。",
+      "relatedPracticeIds": [
+        "WA-01",
+        "WA-03",
+        "WA-04",
+        "WA-05",
+        "WA-06",
+        "WA-38",
+        "WA-39"
+      ],
+      "ids": [
+        "1.10.17",
+        "1.10.20",
+        "1.10.21",
+        "1.10.22",
+        "1.10.23",
+        "1.10.24",
+        "1.10.26",
+        "1.10.27",
+        "1.10.30"
+      ]
+    },
+    "Safety background": {
+      "action": "review",
+      "why": "Useful safety context. Study current guidance separately. Detailed emergency medicine and chemical trivia get lower priority than salon safety.",
+      "reviewZh": "另看現行急救指引。筆試先複習出血、化學灼傷和感染防護。",
+      "relatedPracticeIds": [],
+      "ids": [
+        "1.10.25",
+        "1.10.31",
+        "1.10.33",
+        "1.10.34",
+        "1.10.35",
+        "1.10.37",
+        "1.10.38",
+        "1.10.43",
+        "1.10.47",
+        "1.10.56",
+        "1.10.58",
+        "1.10.59",
+        "1.10.60",
+        "1.10.61",
+        "1.12.22"
+      ]
+    },
+    "Chemical exposure": {
+      "action": "replace",
+      "why": "Study chemical hazards, SDS first aid and immediate flushing. The listed times do not teach a safe minimum.",
+      "reviewZh": "複習化學品接觸、立即沖洗及安全資料表第 4 節。",
+      "relatedPracticeIds": [
+        "WA-14",
+        "WA-15",
+        "WA-16"
+      ],
+      "ids": [
+        "1.10.45"
+      ]
+    },
+    "Nail background": {
+      "action": "review",
+      "why": "Manicure and polish belong in practical preparation. These old theory questions are a poor substitute for performing the steps.",
+      "reviewZh": "美甲留在實作練習，按操作流程準備，勿靠舊題判斷疾病。",
+      "relatedPracticeIds": [],
+      "ids": [
+        "1.11.3",
+        "1.11.4",
+        "1.11.5",
+        "1.11.10",
+        "1.11.18"
+      ]
+    }
+  },
+  "practical": [
+    [
+      1,
+      "準備工作區、顧客與用品"
+    ],
+    [
+      2,
+      "熱捲造型"
+    ],
+    [
+      3,
+      "剪髮"
+    ],
+    [
+      4,
+      "更換顧客，重新準備工作區與用品"
+    ],
+    [
+      5,
+      "化學燙髮"
+    ],
+    [
+      6,
+      "用模擬用品進行皮膚敏感測試和髮束測試"
+    ],
+    [
+      7,
+      "首次鋁箔挑染（有色模擬用品）"
+    ],
+    [
+      8,
+      "髮根補染（有色模擬用品）"
+    ],
+    [
+      9,
+      "首次使用免打底化學直髮劑（有色模擬用品）"
+    ],
+    [
+      10,
+      "出血處理程序"
+    ],
+    [
+      14,
+      "鑷子修眉及模擬軟蠟除眉毛"
+    ],
+    [
+      17,
+      "修甲和塗指甲油"
+    ]
+  ],
+  "glossary": {
+    "題意與指令": [
+      [
+        "first",
+        "首先"
+      ],
+      [
+        "next",
+        "下一步"
+      ],
+      [
+        "except",
+        "除了…以外"
+      ],
+      [
+        "least likely",
+        "最不可能"
+      ],
+      [
+        "most appropriate",
+        "最合適"
+      ],
+      [
+        "prior to",
+        "在…之前"
+      ],
+      [
+        "defer the service",
+        "暫緩服務"
+      ],
+      [
+        "contraindication",
+        "禁忌情況"
+      ],
+      [
+        "set up",
+        "準備工作區及用品"
+      ],
+      [
+        "demonstrate",
+        "示範操作"
+      ],
+      [
+        "dispose of",
+        "丟棄、處置"
+      ],
+      [
+        "proceed",
+        "繼續操作"
+      ]
+    ],
+    "防護與消毒": [
+      [
+        "cleaning",
+        "清潔"
+      ],
+      [
+        "disinfection",
+        "消毒"
+      ],
+      [
+        "sterilization",
+        "滅菌"
+      ],
+      [
+        "contact time",
+        "接觸時間"
+      ],
+      [
+        "immerse",
+        "浸泡"
+      ],
+      [
+        "single-use",
+        "一次性使用"
+      ],
+      [
+        "cross-contamination",
+        "交叉污染"
+      ],
+      [
+        "blood exposure",
+        "血液暴露"
+      ],
+      [
+        "sharps container",
+        "銳器收集盒"
+      ],
+      [
+        "Safety Data Sheet (SDS)",
+        "安全資料表"
+      ],
+      [
+        "EPA",
+        "美國環境保護署"
+      ],
+      [
+        "OSHA",
+        "美國職業安全與健康管理局"
+      ],
+      [
+        "personal protective equipment",
+        "個人防護裝備"
+      ],
+      [
+        "rinse thoroughly",
+        "徹底沖洗"
+      ]
+    ],
+    "髮況與造型": [
+      [
+        "scalp",
+        "頭皮"
+      ],
+      [
+        "head lice",
+        "頭蝨"
+      ],
+      [
+        "ringworm of the scalp",
+        "頭癬"
+      ],
+      [
+        "cuticle",
+        "毛鱗片"
+      ],
+      [
+        "cortex",
+        "皮質層"
+      ],
+      [
+        "porosity",
+        "孔隙度"
+      ],
+      [
+        "elasticity",
+        "彈性"
+      ],
+      [
+        "texture",
+        "髮絲粗細或質地"
+      ],
+      [
+        "density",
+        "密度"
+      ],
+      [
+        "tension",
+        "張力"
+      ],
+      [
+        "elevation",
+        "提拉角度"
+      ],
+      [
+        "guideline",
+        "引導髮束"
+      ],
+      [
+        "parting",
+        "分線"
+      ],
+      [
+        "braiding",
+        "編辮"
+      ],
+      [
+        "extensions",
+        "接髮"
+      ],
+      [
+        "thermal curling",
+        "熱捲造型"
+      ]
+    ],
+    "化學服務與實作": [
+      [
+        "client record",
+        "顧客紀錄"
+      ],
+      [
+        "predisposition test",
+        "染劑皮膚敏感測試"
+      ],
+      [
+        "strand test",
+        "髮束測試"
+      ],
+      [
+        "virgin hair",
+        "未經化學處理的頭髮"
+      ],
+      [
+        "retouch",
+        "補染或補做新生髮"
+      ],
+      [
+        "lightener",
+        "提淺劑"
+      ],
+      [
+        "developer",
+        "顯色劑"
+      ],
+      [
+        "foil highlights",
+        "鋁箔挑染"
+      ],
+      [
+        "underlying pigment",
+        "底色素"
+      ],
+      [
+        "neutralizer",
+        "中和劑"
+      ],
+      [
+        "relaxer",
+        "化學直髮劑"
+      ],
+      [
+        "chemical waving",
+        "化學燙捲"
+      ],
+      [
+        "processing time",
+        "作用時間"
+      ],
+      [
+        "simulated product",
+        "模擬用品"
+      ],
+      [
+        "tweezing",
+        "用鑷子拔毛"
+      ],
+      [
+        "manicure",
+        "手部美甲護理"
+      ],
+      [
+        "polish application",
+        "塗指甲油"
+      ]
+    ]
+  },
+  "studyCards": [
+    {
+      "frontZh": "清潔和消毒有何不同？",
+      "backZh": "先去除可見髒污，再清洗、沖淨及消毒。滅菌的目標包括消滅細菌芽孢。",
+      "sources": [
+        "WA",
+        "CDC"
+      ],
+      "relatedPracticeIds": [
+        "WA-01",
+        "WA-02"
+      ]
+    },
+    {
+      "frontZh": "一般梳子與電推剪的處理有何不同？",
+      "backZh": "華州要求無尖端、無刀刃的非電動梳具按標籤完全浸入適用的 EPA 登記消毒液。電推剪則先除去毛髮等碎屑，再用電動器具專用消毒劑。",
+      "sources": [
+        "WA"
+      ],
+      "relatedPracticeIds": [
+        "WA-03",
+        "WA-06"
+      ]
+    },
+    {
+      "frontZh": "每天換消毒液就等於完成消毒嗎？",
+      "backZh": "換液頻率和接觸時間是兩回事。華州要求每天更換消毒液，保持規定濃度且無雜質。消毒時依產品標籤，在整段接觸時間內保持表面濕潤。",
+      "sources": [
+        "WA",
+        "EPA"
+      ],
+      "relatedPracticeIds": [
+        "WA-04",
+        "WA-38"
+      ]
+    },
+    {
+      "frontZh": "紫外線櫃可以代替消毒嗎？",
+      "backZh": "不可以。華州只允許用它潔淨存放已清潔消毒的器具。待處理器具應另放在有標示的抽屜或容器。",
+      "sources": [
+        "WA"
+      ],
+      "relatedPracticeIds": [
+        "WA-05",
+        "WA-17"
+      ]
+    },
+    {
+      "frontZh": "發生出血時，先做哪兩件事？",
+      "backZh": "依華州規定，先停止服務，再戴手套。之後要按州規第 17 款完成傷口處理、防護、污染物處置和清潔程序。這張卡只複習開頭兩步。",
+      "sources": [
+        "WA"
+      ],
+      "relatedPracticeIds": [
+        "WA-09",
+        "WA-10",
+        "WA-11"
+      ]
+    },
+    {
+      "frontZh": "EPA、OSHA 和 SDS 各指什麼？",
+      "backZh": "EPA 登記消毒產品，OSHA 負責職場安全規範。安全資料表（SDS）第 4 節列出急救措施，第 8 節列出暴露控制及個人防護。",
+      "sources": [
+        "EPA",
+        "OSHA",
+        "SDS"
+      ],
+      "relatedPracticeIds": [
+        "WA-12",
+        "WA-13",
+        "WA-14",
+        "WA-15"
+      ]
+    },
+    {
+      "frontZh": "密度和髮絲粗細有什麼差別？",
+      "backZh": "密度是單位面積的髮絲數。粗細看單根髮絲直徑。孔隙度影響吸收，彈性關係到拉伸後能否回復。",
+      "sources": [
+        "Colour"
+      ],
+      "relatedPracticeIds": [
+        "WA-20",
+        "WA-22",
+        "WA-23",
+        "WA-33"
+      ]
+    },
+    {
+      "frontZh": "pH 5 和 pH 7 相差多少？",
+      "backZh": "pH 每差一個單位，氫離子活度相差十倍。pH 5 的氫離子活度約為 pH 7 的一百倍。不能用這個例子推論所有洗髮精都該用同一個 pH。",
+      "sources": [
+        "pH"
+      ],
+      "relatedPracticeIds": [
+        "WA-24",
+        "WA-25"
+      ]
+    },
+    {
+      "frontZh": "皮膚敏感測試與髮束測試有何不同？",
+      "backZh": "皮膚測試用於檢查對產品的敏感反應，髮束測試用於觀察頭髮對配方的反應和顏色結果。須依產品說明操作。",
+      "sources": [
+        "Patch",
+        "Colour"
+      ],
+      "relatedPracticeIds": [
+        "WA-31",
+        "WA-32",
+        "WA-59"
+      ]
+    },
+    {
+      "frontZh": "再次染髮前要更新什麼資料？",
+      "backZh": "記錄上次的起始髮色、配方和結果，詢問其後自行使用的產品、使用時間與處理部位。重新評估髮質及頭皮。",
+      "sources": [
+        "Colour"
+      ],
+      "relatedPracticeIds": [
+        "WA-28",
+        "WA-29",
+        "WA-34"
+      ]
+    },
+    {
+      "frontZh": "基本色環中，如何中和橙色和黃色？",
+      "backZh": "達到目標明度後，橙色可用藍色調中和，黃色可用紫色調中和。配方仍要考慮底色和髮況。",
+      "sources": [
+        "Colour"
+      ],
+      "relatedPracticeIds": [
+        "WA-49",
+        "WA-50",
+        "WA-51"
+      ]
+    },
+    {
+      "frontZh": "「至少 14 天」指哪個方向？",
+      "backZh": "美國 FDA 的消費者指引說明，漂髮、化學拉直或燙髮後至少等 14 天才染髮。不可反過來套用，也不能取代產品警告或相容性評估。",
+      "sources": [
+        "FDA"
+      ],
+      "relatedPracticeIds": [
+        "WA-56",
+        "WA-58",
+        "WA-60"
+      ]
+    }
+  ],
+  "sources": {
+    "WA": {
+      "title": "Washington • WAC 308-20-110",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=308-20-110"
+    },
+    "NIC": {
+      "title": "National Hair Design Theory Examination CIB",
+      "url": "https://prov-testing.github.io/nic_cib/hair_design_national_theory_english.html"
+    },
+    "FDA": {
+      "title": "Hair Dyes | FDA",
+      "url": "https://www.fda.gov/cosmetics/cosmetic-products/hair-dyes"
+    },
+    "Poison": {
+      "title": "First aid: Act fast! | Poison Control",
+      "url": "https://www.poison.org/first-aid-for-poisonings"
+    },
+    "Colour": {
+      "title": "Hair Colour for Hairstylists: Level 2",
+      "url": "https://opentextbc.ca/haircolourforhairstylistslevel2/open/download?type=pdf"
+    },
+    "Relax": {
+      "title": "Straight to the Point: What Do We Know So Far on Hair Straightening? - PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8280444/"
+    },
+    "OSHA": {
+      "title": "Hair Salons: Facts about Formaldehyde in Hair Products - Protecting Worker Health | Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/hair-salons/worker-health"
+    },
+    "EPA": {
+      "title": "Selected EPA-Registered Disinfectants | US EPA",
+      "url": "https://www.epa.gov/pesticide-registration/selected-epa-registered-disinfectants"
+    },
+    "Ring": {
+      "title": "Symptoms of Ringworm | Ringworm | CDC",
+      "url": "https://www.cdc.gov/ringworm/signs-symptoms/"
+    },
+    "Lice": {
+      "title": "About Head Lice | Lice | CDC",
+      "url": "https://www.cdc.gov/lice/about/head-lice.html"
+    },
+    "Tension": {
+      "title": "Hairstyles that pull can lead to hair loss",
+      "url": "https://www.aad.org/public/diseases/hair-loss/causes/hairstyles"
+    },
+    "Heat": {
+      "title": "Hair styling without damage",
+      "url": "https://www.aad.org/public/diseases/hair-loss/hair-care/styling"
+    },
+    "CDC": {
+      "title": "Introduction, Methods, Definition of Terms | Infection Control | CDC",
+      "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/introduction-methods-definition-of-terms.html"
+    },
+    "pH": {
+      "title": "What is pH? | US EPA",
+      "url": "https://www.epa.gov/goldkingmine/what-ph"
+    },
+    "SDS": {
+      "title": "Hazard Communication Safety Data Sheets",
+      "url": "https://www.osha.gov/sites/default/files/publications/OSHA3493QUICKCARDSAFETYDATASHEET.pdf"
+    },
+    "Patch": {
+      "title": "Hair Dye and Hair Relaxers | FDA",
+      "url": "https://www.fda.gov/consumers/free-publications-women/hair-dye-and-hair-relaxers"
+    },
+    "Care": {
+      "title": "Tips for healthy hair",
+      "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips"
+    },
+    "Paint": {
+      "title": "6.1 Hair Painting Methods – Hair Colour for Hairstylists: Level 2",
+      "url": "https://opentextbc.ca/haircolourforhairstylistslevel2/chapter/hair-painting-methods/"
+    },
+    "Hands": {
+      "title": "Clinical Safety: Hand Hygiene for Healthcare Workers | Clean Hands | CDC",
+      "url": "https://www.cdc.gov/clean-hands/hcp/clinical-safety/"
+    },
+    "Curls": {
+      "title": "6 curly hair care tips from dermatologists",
+      "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/curly-hair-care"
+    }
+  },
+  "newQuestions": [
+    {
+      "id": "WA-01",
+      "number": 1,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "梳齒上還有髮屑，依華州規定，消毒前應怎樣處理？",
+      "questionEn": "A comb has visible debris. What does Washington require before disinfection?",
+      "options": [
+        "直接噴消毒劑再洗",
+        "用乾淨毛巾擦拭後收好",
+        "去除髮屑，用清潔劑和水清洗，再沖淨",
+        "先放入紫外線櫃"
+      ],
+      "optionsEn": [
+        "Spray disinfectant before washing",
+        "Wipe with a clean towel and store",
+        "Remove debris, wash with detergent and water, then rinse",
+        "Put it in a UV cabinet first"
+      ],
+      "answer": 3,
+      "answerText": "去除髮屑，用清潔劑和水清洗，再沖淨",
+      "answerTextEn": "Remove debris, wash with detergent and water, then rinse",
+      "note": "清潔去掉附著物，沖淨後才消毒。兩個步驟不能互相取代。",
+      "sourceDetail": "WAC (7)",
+      "sources": [
+        "WA",
+        "CDC"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-02",
+      "number": 2,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "哪個過程以消除所有形式的微生物為目標，包括細菌芽孢？",
+      "questionEn": "Which process aims to eliminate all forms of microbial life, including bacterial spores?",
+      "options": [
+        "沖洗",
+        "一般消毒",
+        "清潔",
+        "滅菌"
+      ],
+      "optionsEn": [
+        "Rinsing",
+        "Routine disinfection",
+        "Cleaning",
+        "Sterilization"
+      ],
+      "answer": 4,
+      "answerText": "滅菌",
+      "answerTextEn": "Sterilization",
+      "note": "一般消毒未必能消滅細菌芽孢。辨別題目是否強調所有微生物。",
+      "sourceDetail": "CDC definitions",
+      "sources": [
+        "CDC"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-03",
+      "number": 3,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "在華州，已清洗的非電動塑膠梳沒有尖端或刀刃，應如何消毒？",
+      "questionEn": "In Washington, how should a cleaned non-electric plastic comb with no sharp points or edges be disinfected?",
+      "options": [
+        "用酒精棉擦梳齒即可",
+        "放進紫外線櫃",
+        "只噴梳柄",
+        "依標籤完全浸入 EPA 登記的消毒液"
+      ],
+      "optionsEn": [
+        "Wipe teeth with an alcohol pad only",
+        "Place in a UV cabinet",
+        "Spray just the handle",
+        "Fully immerse in an EPA-registered disinfectant per label"
+      ],
+      "answer": 4,
+      "answerText": "依標籤完全浸入 EPA 登記的消毒液",
+      "answerTextEn": "Fully immerse in an EPA-registered disinfectant per label",
+      "note": "非尖銳梳刷及捲棒需要完全浸泡，時間與濃度依標籤。",
+      "sourceDetail": "WAC (7)(b)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-04",
+      "number": 4,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "工作台用的消毒劑標籤要求表面濕潤 5 分鐘。第 2 分鐘表面快乾了，應怎麼做？",
+      "questionEn": "A disinfectant label requires five wet minutes. The counter is nearly dry after two. What should you do?",
+      "options": [
+        "立即擦乾",
+        "按標籤補用，維持完整濕潤時間",
+        "等到第 5 分鐘即可",
+        "加清水保持濕潤"
+      ],
+      "optionsEn": [
+        "Wipe dry now",
+        "Reapply as directed to maintain the full wet time",
+        "Just wait until minute five",
+        "Add plain water to keep it wet"
+      ],
+      "answer": 2,
+      "answerText": "按標籤補用，維持完整濕潤時間",
+      "answerTextEn": "Reapply as directed to maintain the full wet time",
+      "note": "接觸時間指表面保持消毒劑濕潤的時間。題中的 5 分鐘只適用於這個例子。",
+      "sourceDetail": "EPA contact time",
+      "sources": [
+        "EPA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-05",
+      "number": 5,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "在華州，紫外線櫃可用來做什麼？",
+      "questionEn": "What is an allowed use of a UV cabinet in a Washington salon?",
+      "options": [
+        "為一次性用品消毒後重用",
+        "取代梳具浸泡",
+        "處理帶血剃刀",
+        "存放已清潔消毒的工具"
+      ],
+      "optionsEn": [
+        "Disinfect single-use items for reuse",
+        "Replace comb immersion",
+        "Process bloody razors",
+        "Store cleaned and disinfected tools"
+      ],
+      "answer": 4,
+      "answerText": "存放已清潔消毒的工具",
+      "answerTextEn": "Store cleaned and disinfected tools",
+      "note": "州規只准用這類櫃子潔淨存放已處理好的工具。",
+      "sourceDetail": "WAC (6)(c)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-06",
+      "number": 6,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "在華州，每位顧客使用電推剪後，應怎樣處理？",
+      "questionEn": "Under Washington rules, how should electric clippers be processed between clients?",
+      "options": [
+        "只刷去頭髮",
+        "去除毛髮，再用專供電動工具的 EPA 消毒劑",
+        "將整台推剪浸泡",
+        "只更換限位梳"
+      ],
+      "optionsEn": [
+        "Brush off hair only",
+        "Remove hair, then use an EPA disinfectant for electrical tools",
+        "Immerse the entire unit",
+        "Change only the guard"
+      ],
+      "answer": 2,
+      "answerText": "去除毛髮，再用專供電動工具的 EPA 消毒劑",
+      "answerTextEn": "Remove hair, then use an EPA disinfectant for electrical tools",
+      "note": "電動工具與一般梳具的消毒程序不同。",
+      "sourceDetail": "WAC (8)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-07",
+      "number": 7,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "在華州，哪個做法可避免污染給多名顧客使用的造型膏？",
+      "questionEn": "Which practice protects a shared jar of styling cream from contamination in Washington?",
+      "options": [
+        "把多餘產品放回罐裡",
+        "用戴手套的手反覆取用",
+        "每次用新的拋棄式取用棒",
+        "用同一支棒替同一人反覆取用"
+      ],
+      "optionsEn": [
+        "Return unused cream to the jar",
+        "Dip repeatedly with a gloved hand",
+        "Use a fresh disposable applicator for each dip",
+        "Redip the same stick for one client"
+      ],
+      "answer": 3,
+      "answerText": "每次用新的拋棄式取用棒",
+      "answerTextEn": "Use a fresh disposable applicator for each dip",
+      "note": "接觸過顧客的取用棒不能再伸進共用產品。",
+      "sourceDetail": "WAC (1)(i)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-08",
+      "number": 8,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "剛服務完一位顧客。下一位已入座，戴新手套前還要做什麼？",
+      "questionEn": "A new client is seated. What is needed even if fresh gloves will be worn?",
+      "options": [
+        "服務前徹底清潔雙手",
+        "只清潔手套外側",
+        "沿用上一雙手套",
+        "只在雙手有污跡時清洗"
+      ],
+      "optionsEn": [
+        "Clean hands thoroughly before service",
+        "Clean only the gloves",
+        "Keep the previous gloves",
+        "Wash only if hands look soiled"
+      ],
+      "answer": 1,
+      "answerText": "服務前徹底清潔雙手",
+      "answerTextEn": "Clean hands thoroughly before service",
+      "note": "每位顧客開始服務前都要清潔雙手。手套不能代替手部衛生。",
+      "sourceDetail": "WAC (1)(k), (6)(f)",
+      "sources": [
+        "WA",
+        "Hands"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-09",
+      "number": 9,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "華州沙龍內剪髮時不慎剪傷顧客並出血。最先兩步是什麼？",
+      "questionEn": "A client bleeds during a haircut in a Washington salon. What are the first two steps?",
+      "options": [
+        "先包紮，再停止服務",
+        "先清理地面，再戴手套",
+        "先清洗剪刀，再看傷口",
+        "停止服務，戴上手套"
+      ],
+      "optionsEn": [
+        "Bandage, then stop service",
+        "Clean the floor, then glove",
+        "Wash shears, then inspect the wound",
+        "Stop service and put on gloves"
+      ],
+      "answer": 4,
+      "answerText": "停止服務，戴上手套",
+      "answerTextEn": "Stop service and put on gloves",
+      "note": "先停止操作並戴手套，再按州規清潔、覆蓋傷口和處理污染物。",
+      "sourceDetail": "WAC (17)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-10",
+      "number": 10,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "按華州規定，出血處已用抗菌消毒液清潔，下一步是什麼？",
+      "questionEn": "Under Washington's blood exposure procedure, what follows cleansing a wound with antiseptic?",
+      "options": [
+        "用無菌繃帶覆蓋傷口",
+        "用共用毛巾包住",
+        "用工具消毒液擦傷口",
+        "直接回到服務"
+      ],
+      "optionsEn": [
+        "Cover with a sterile bandage",
+        "Wrap in a shared towel",
+        "Apply instrument disinfectant",
+        "Resume service immediately"
+      ],
+      "answer": 1,
+      "answerText": "用無菌繃帶覆蓋傷口",
+      "answerTextEn": "Cover with a sterile bandage",
+      "note": "傷口使用適合皮膚的用品，器具消毒劑與皮膚用抗菌劑用途不同。",
+      "sourceDetail": "WAC (17)(c–e)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-11",
+      "number": 11,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "華州沙龍用過的一次性刀片沾有血液，應放在哪裡？",
+      "questionEn": "Where does a blood-contaminated disposable blade go in a Washington salon?",
+      "options": [
+        "有標示、可密封的硬質防穿刺容器",
+        "有蓋的工具消毒盒",
+        "汙毛巾籃",
+        "普通雙層垃圾袋"
+      ],
+      "optionsEn": [
+        "Labeled sealable rigid puncture-resistant container",
+        "Covered tool disinfection tray",
+        "Soiled linen hamper",
+        "Ordinary double trash bags"
+      ],
+      "answer": 1,
+      "answerText": "有標示、可密封的硬質防穿刺容器",
+      "answerTextEn": "Labeled sealable rigid puncture-resistant container",
+      "note": "沾血的銳器可能刺穿袋子，須使用符合規定的容器。",
+      "sourceDetail": "WAC (5)(d)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-12",
+      "number": 12,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "想確認消毒產品是否已在美國登記，應查看標籤上的哪一項？",
+      "questionEn": "Which label detail identifies a U.S. registered disinfectant product?",
+      "options": [
+        "批號",
+        "生產工廠代碼",
+        "EPA 登記號碼",
+        "OSHA 員工編號"
+      ],
+      "optionsEn": [
+        "Lot number",
+        "Factory code",
+        "EPA registration number",
+        "OSHA employee number"
+      ],
+      "answer": 3,
+      "answerText": "EPA 登記號碼",
+      "answerTextEn": "EPA registration number",
+      "note": "EPA 登記號碼用來識別產品。再讀適用表面、稀釋和接觸時間。",
+      "sourceDetail": "WAC (6)",
+      "sources": [
+        "WA",
+        "EPA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-13",
+      "number": 13,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "員工擔心順髮產品加熱時產生的甲醛暴露。美國哪個聯邦機構負責職場安全標準？",
+      "questionEn": "Which U.S. federal agency sets workplace safety standards relevant to formaldehyde exposure in salons?",
+      "options": [
+        "FDA",
+        "NIC",
+        "EPA",
+        "OSHA"
+      ],
+      "optionsEn": [
+        "FDA",
+        "NIC",
+        "EPA",
+        "OSHA"
+      ],
+      "answer": 4,
+      "answerText": "OSHA",
+      "answerTextEn": "OSHA",
+      "note": "OSHA 關注工作者的化學暴露、通風和危害告知。EPA 登記消毒產品。",
+      "sourceDetail": "OSHA worker health",
+      "sources": [
+        "OSHA",
+        "EPA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-14",
+      "number": 14,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "華州沙龍應讓員工在哪裡查閱所用化學品的安全資料表？",
+      "questionEn": "Where must staff in a Washington salon have access to the safety data sheets for chemicals they use?",
+      "options": [
+        "只在年度訓練會場",
+        "當下的工作區",
+        "只有總公司",
+        "只有供應商倉庫"
+      ],
+      "optionsEn": [
+        "Only during annual training",
+        "In the immediate work area",
+        "Only at headquarters",
+        "Only at the supplier's warehouse"
+      ],
+      "answer": 2,
+      "answerText": "當下的工作區",
+      "answerTextEn": "In the immediate work area",
+      "note": "SDS 是安全資料表，應能在工作現場查到。",
+      "sourceDetail": "WAC (4)(b)",
+      "sources": [
+        "WA",
+        "SDS"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-15",
+      "number": 15,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "化學品濺到皮膚，助手要在安全資料表中查急救措施。應查哪一節？",
+      "questionEn": "A coworker is looking up first aid for a chemical splash. Which SDS section lists it?",
+      "options": [
+        "第 16 節",
+        "第 8 節",
+        "第 4 節",
+        "第 1 節"
+      ],
+      "optionsEn": [
+        "Section 16",
+        "Section 8",
+        "Section 4",
+        "Section 1"
+      ],
+      "answer": 3,
+      "answerText": "第 4 節",
+      "answerTextEn": "Section 4",
+      "note": "第 4 節列急救措施，第 8 節列暴露控制與個人防護。",
+      "sourceDetail": "SDS §§4, 8",
+      "sources": [
+        "SDS"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-16",
+      "number": 16,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "液體染髮劑意外灑到前臂。依美國毒物中心一般皮膚接觸指引，當下應怎麼做？",
+      "questionEn": "Liquid hair dye spills on the forearm. What immediate response matches general U.S. Poison Control skin exposure guidance?",
+      "options": [
+        "去除污染衣物，立即用大量室溫流動水沖洗至少 15 分鐘",
+        "用另一種化學品中和",
+        "用乾毛巾擦乾後包覆",
+        "先等皮膚出現紅斑"
+      ],
+      "optionsEn": [
+        "Remove contaminated clothing and rinse immediately with plenty of room-temperature running water for at least 15 minutes",
+        "Neutralize with another chemical",
+        "Wipe dry and cover",
+        "Wait for redness"
+      ],
+      "answer": 1,
+      "answerText": "去除污染衣物，立即用大量室溫流動水沖洗至少 15 分鐘",
+      "answerTextEn": "Remove contaminated clothing and rinse immediately with plenty of room-temperature running water for at least 15 minutes",
+      "note": "立即沖洗，查產品安全指示並尋求毒物中心指導。不能把 5 分鐘當成通用安全時限。",
+      "sourceDetail": "Poison Control · skin exposure",
+      "sources": [
+        "Poison",
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-17",
+      "number": 17,
+      "section": "WA.S1",
+      "topic": "S1",
+      "domain": "science",
+      "origin": "new",
+      "question": "顧客離開後，華州沙龍內尚未處理的用過工具應暫放何處？",
+      "questionEn": "Where should used tools awaiting processing be held at a Washington workstation?",
+      "options": [
+        "乾淨毛巾櫃",
+        "乾淨工具抽屜",
+        "有標示的用過工具容器或抽屜",
+        "圍裙口袋"
+      ],
+      "optionsEn": [
+        "Clean linen cabinet",
+        "Clean-tool drawer",
+        "Labeled used-tool container or drawer",
+        "Apron pocket"
+      ],
+      "answer": 3,
+      "answerText": "有標示的用過工具容器或抽屜",
+      "answerTextEn": "Labeled used-tool container or drawer",
+      "note": "乾淨與用過的器具應分開，避免交叉污染。",
+      "sourceDetail": "WAC (9)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-18",
+      "number": 18,
+      "section": "WA.S2",
+      "topic": "S2",
+      "domain": "science",
+      "origin": "new",
+      "question": "檢查頭髮時，哪個發現最能支持目前有頭蝨感染？",
+      "questionEn": "Which finding is the strongest evidence of an active head lice infestation?",
+      "options": [
+        "可輕拍掉的皮屑",
+        "活動的若蟲或成蝨",
+        "均勻的白髮",
+        "髮尾分叉"
+      ],
+      "optionsEn": [
+        "Loose flakes that brush away",
+        "A live nymph or adult louse",
+        "Evenly distributed gray hair",
+        "Split ends"
+      ],
+      "answer": 2,
+      "answerText": "活動的若蟲或成蝨",
+      "answerTextEn": "A live nymph or adult louse",
+      "note": "看到活蝨是重要線索。華州遇到寄生蟲感染須停做服務。",
+      "sourceDetail": "CDC · head lice",
+      "sources": [
+        "Lice",
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-19",
+      "number": 19,
+      "section": "WA.S2",
+      "topic": "S2",
+      "domain": "science",
+      "origin": "new",
+      "question": "顧客有發癢、脫屑的圓形脫髮斑。哪種傳染性疾病可能有這種表現？",
+      "questionEn": "Which contagious condition can cause an itchy, scaly, circular patch of hair loss?",
+      "options": [
+        "頭癬",
+        "單純髮流旋渦",
+        "白髮",
+        "髮尾分叉"
+      ],
+      "optionsEn": [
+        "Tinea capitis",
+        "A normal cowlick",
+        "Canities",
+        "Split ends"
+      ],
+      "answer": 1,
+      "answerText": "頭癬",
+      "answerTextEn": "Tinea capitis",
+      "note": "頭癬可有這些表現。認出警訊後應暫停服務並建議就醫，避免自行診斷。",
+      "sourceDetail": "CDC · scalp ringworm",
+      "sources": [
+        "Ring",
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-20",
+      "number": 20,
+      "section": "WA.S2",
+      "topic": "S2",
+      "domain": "science",
+      "origin": "new",
+      "question": "髮絲外層的鱗片翹起時，哪一項特性最直接受影響？",
+      "questionEn": "Raised scales on the outside of the hair shaft most directly change which property?",
+      "options": [
+        "孔隙度",
+        "髮際線",
+        "頭髮密度",
+        "生長方向"
+      ],
+      "optionsEn": [
+        "Porosity",
+        "Hairline",
+        "Hair density",
+        "Growth direction"
+      ],
+      "answer": 1,
+      "answerText": "孔隙度",
+      "answerTextEn": "Porosity",
+      "note": "毛鱗片的排列影響水分和化學品進入髮幹的程度。",
+      "sourceDetail": "§1.2",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-21",
+      "number": 21,
+      "section": "WA.S2",
+      "topic": "S2",
+      "domain": "science",
+      "origin": "new",
+      "question": "髮幹中哪一層同時與強度、彈性和自然色素最有關？",
+      "questionEn": "Which layer is most closely associated with hair strength, elasticity and natural pigment?",
+      "options": [
+        "毛囊外鞘",
+        "毛表皮",
+        "髓質層",
+        "皮質層"
+      ],
+      "optionsEn": [
+        "Outer root sheath",
+        "Cuticle",
+        "Medulla",
+        "Cortex"
+      ],
+      "answer": 4,
+      "answerText": "皮質層",
+      "answerTextEn": "Cortex",
+      "note": "皮質層提供主要支撐並含黑色素。",
+      "sourceDetail": "Hair structure",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-22",
+      "number": 22,
+      "section": "WA.S2",
+      "topic": "S2",
+      "domain": "science",
+      "origin": "new",
+      "question": "兩位顧客的髮絲一樣粗，但同一面積內的髮絲數不同。不同的是什麼？",
+      "questionEn": "Two clients have the same strand diameter but different strand counts in the same area. What differs?",
+      "options": [
+        "色調",
+        "密度",
+        "孔隙度",
+        "粗細"
+      ],
+      "optionsEn": [
+        "Tone",
+        "Density",
+        "Porosity",
+        "Texture"
+      ],
+      "answer": 2,
+      "answerText": "密度",
+      "answerTextEn": "Density",
+      "note": "密度看數量，粗細看單根直徑。",
+      "sourceDetail": "§5.1",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-23",
+      "number": 23,
+      "section": "WA.S2",
+      "topic": "S2",
+      "domain": "science",
+      "origin": "new",
+      "question": "濕髮輕拉後很難回復原長，最直接反映哪項性質不佳？",
+      "questionEn": "A damp strand stretches and fails to spring back. Which property is poor?",
+      "options": [
+        "色調",
+        "彈性",
+        "光澤",
+        "密度"
+      ],
+      "optionsEn": [
+        "Tone",
+        "Elasticity",
+        "Shine",
+        "Density"
+      ],
+      "answer": 2,
+      "answerText": "彈性",
+      "answerTextEn": "Elasticity",
+      "note": "回彈差提示髮絲結構脆弱，化學服務前應再評估。",
+      "sourceDetail": "§2.2",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-24",
+      "number": 24,
+      "section": "WA.S3",
+      "topic": "S3",
+      "domain": "science",
+      "origin": "new",
+      "question": "pH 5 的液體與 pH 7 的液體相比，氫離子活度約為幾倍？",
+      "questionEn": "Compared with pH 7, how much greater is hydrogen ion activity at pH 5?",
+      "options": [
+        "2 倍",
+        "100 倍",
+        "50 倍",
+        "10 倍"
+      ],
+      "optionsEn": [
+        "2 times",
+        "100 times",
+        "50 times",
+        "10 times"
+      ],
+      "answer": 2,
+      "answerText": "100 倍",
+      "answerTextEn": "100 times",
+      "note": "相差一個 pH 單位為十倍，兩個單位為一百倍。",
+      "sourceDetail": "EPA · pH",
+      "sources": [
+        "pH"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-25",
+      "number": 25,
+      "section": "WA.S3",
+      "topic": "S3",
+      "domain": "science",
+      "origin": "new",
+      "question": "產品標示 pH 4.5。在室溫下一般如何分類？",
+      "questionEn": "How is an aqueous product with pH 4.5 classified at room temperature?",
+      "options": [
+        "鹼性",
+        "中性",
+        "無法由 pH 判別",
+        "酸性"
+      ],
+      "optionsEn": [
+        "Alkaline",
+        "Neutral",
+        "Impossible to tell from pH",
+        "Acidic"
+      ],
+      "answer": 4,
+      "answerText": "酸性",
+      "answerTextEn": "Acidic",
+      "note": "低於 7 屬酸性。產品用途仍須看配方和說明。",
+      "sourceDetail": "EPA · pH",
+      "sources": [
+        "pH"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-26",
+      "number": 26,
+      "section": "WA.S3",
+      "topic": "S3",
+      "domain": "science",
+      "origin": "new",
+      "question": "用熱梳暫時拉直頭髮，遇濕後又回捲。主要涉及哪種弱鍵？",
+      "questionEn": "Hair temporarily straightened with a hot comb curls again in humidity. Which weak bonds are involved?",
+      "options": [
+        "碳碳共價鍵",
+        "氫鍵",
+        "肽鍵",
+        "二硫鍵"
+      ],
+      "optionsEn": [
+        "Carbon-carbon covalent bonds",
+        "Hydrogen bonds",
+        "Peptide bonds",
+        "Disulfide bonds"
+      ],
+      "answer": 2,
+      "answerText": "氫鍵",
+      "answerTextEn": "Hydrogen bonds",
+      "note": "水分和熱可改變氫鍵，暫時造型與化學拉直的機制不同。",
+      "sourceDetail": "Temporary straightening",
+      "sources": [
+        "Relax"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-27",
+      "number": 27,
+      "section": "WA.S3",
+      "topic": "S3",
+      "domain": "science",
+      "origin": "new",
+      "question": "氫氧化物類直髮劑使胱胺酸轉為羊毛硫胺酸，這個反應稱為什麼？",
+      "questionEn": "Which process converts cystine to lanthionine during hydroxide relaxing?",
+      "options": [
+        "色素沉積",
+        "乳化",
+        "水分蒸發",
+        "羊毛硫胺酸化"
+      ],
+      "optionsEn": [
+        "Pigment deposit",
+        "Emulsification",
+        "Evaporation",
+        "Lanthionization"
+      ],
+      "answer": 4,
+      "answerText": "羊毛硫胺酸化",
+      "answerTextEn": "Lanthionization",
+      "note": "這是氫氧化物系統的特徵，可永久改變處理過的髮段。",
+      "sourceDetail": "Hydroxides",
+      "sources": [
+        "Relax"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-28",
+      "number": 28,
+      "section": "WA.H1",
+      "topic": "H1",
+      "domain": "services",
+      "origin": "new",
+      "question": "顧客希望重現上次髮色。哪一筆紀錄最有用？",
+      "questionEn": "A client wants the same color as last time. Which record is most useful?",
+      "options": [
+        "上次服務價格",
+        "顧客選購的髮刷",
+        "上次配方、起始髮色及結果",
+        "下次預約時間"
+      ],
+      "optionsEn": [
+        "Previous service price",
+        "Hairbrush purchased",
+        "Previous formula, starting color and result",
+        "Next appointment time"
+      ],
+      "answer": 3,
+      "answerText": "上次配方、起始髮色及結果",
+      "answerTextEn": "Previous formula, starting color and result",
+      "note": "保留配方與服務紀錄有助於重現結果，也要重新評估本次狀況。",
+      "sourceDetail": "§2.1",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-29",
+      "number": 29,
+      "section": "WA.H1",
+      "topic": "H1",
+      "domain": "services",
+      "origin": "new",
+      "question": "回頭客在兩次預約間自行染過頭髮。調配前最需要確認什麼？",
+      "questionEn": "A returning client used home color between appointments. What matters most before formulating?",
+      "options": [
+        "上次付款方式",
+        "今天想使用哪種梳子",
+        "平常分線位置",
+        "用過哪些產品、何時用及用在哪些髮段"
+      ],
+      "optionsEn": [
+        "Last payment method",
+        "Preferred comb for today",
+        "Usual parting",
+        "Products, dates and areas treated"
+      ],
+      "answer": 4,
+      "answerText": "用過哪些產品、何時用及用在哪些髮段",
+      "answerTextEn": "Products, dates and areas treated",
+      "note": "化學處理史可能改變髮絲反應。先更新資料再選配方。",
+      "sourceDetail": "§§2.1–2.3",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-30",
+      "number": 30,
+      "section": "WA.H1",
+      "topic": "H1",
+      "domain": "services",
+      "origin": "new",
+      "question": "在華州準備染髮時，發現頭皮有發炎的開放性傷口。下一步是什麼？",
+      "questionEn": "In Washington, you notice an inflamed open sore on the scalp before coloring. What next?",
+      "options": [
+        "改用較淡的染劑",
+        "只在髮尾試用再繼續",
+        "避開該處照常染髮",
+        "暫停服務並說明原因"
+      ],
+      "optionsEn": [
+        "Use a lighter shade",
+        "Test ends and proceed",
+        "Color around the sore",
+        "Defer service and explain why"
+      ],
+      "answer": 4,
+      "answerText": "暫停服務並說明原因",
+      "answerTextEn": "Defer service and explain why",
+      "note": "可見開放性傷口、發炎、皮疹或寄生蟲感染都是州規列出的停止服務情況。",
+      "sourceDetail": "WAC (1)(e)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-31",
+      "number": 31,
+      "section": "WA.H1",
+      "topic": "H1",
+      "domain": "services",
+      "origin": "new",
+      "question": "想檢查顧客是否對染劑有皮膚敏感反應，應選哪個測試？",
+      "questionEn": "Which test screens for skin sensitivity to a hair color product?",
+      "options": [
+        "皮膚斑貼測試",
+        "孔隙度測試",
+        "彈性測試",
+        "髮束測試"
+      ],
+      "optionsEn": [
+        "Patch test",
+        "Porosity test",
+        "Elasticity test",
+        "Strand test"
+      ],
+      "answer": 1,
+      "answerText": "皮膚斑貼測試",
+      "answerTextEn": "Patch test",
+      "note": "皮膚測試針對敏感反應，髮束測試觀察頭髮對配方的反應。依產品說明進行。",
+      "sourceDetail": "§2.3, FDA",
+      "sources": [
+        "Colour",
+        "Patch"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-32",
+      "number": 32,
+      "section": "WA.H1",
+      "topic": "H1",
+      "domain": "services",
+      "origin": "new",
+      "question": "髮尾曾多次染深，顧客想漂淺。如何事先評估能否均勻提淺？",
+      "questionEn": "Ends have been darkened repeatedly. How can you preview how evenly they will lift?",
+      "options": [
+        "比對眉毛顏色",
+        "數每平方公分髮量",
+        "選取有代表性的隱蔽髮束測試",
+        "單做皮膚測試"
+      ],
+      "optionsEn": [
+        "Compare eyebrow color",
+        "Count hairs per square centimeter",
+        "Test a representative concealed strand",
+        "Use only a skin test"
+      ],
+      "answer": 3,
+      "answerText": "選取有代表性的隱蔽髮束測試",
+      "answerTextEn": "Test a representative concealed strand",
+      "note": "髮束測試可觀察提淺程度、底色與均勻度。",
+      "sourceDetail": "§2.3",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-33",
+      "number": 33,
+      "section": "WA.H1",
+      "topic": "H1",
+      "domain": "services",
+      "origin": "new",
+      "question": "髮根吸色正常，漂過的髮尾很快變深又容易褪色。應優先評估什麼？",
+      "questionEn": "Roots process normally, but bleached ends grab color and fade quickly. What should you assess first?",
+      "options": [
+        "頭部的輪廓",
+        "全頭髮量",
+        "不同髮段的孔隙度",
+        "髮際線的形狀"
+      ],
+      "optionsEn": [
+        "Head contour",
+        "Total density",
+        "Porosity along the strand",
+        "Hairline shape"
+      ],
+      "answer": 3,
+      "answerText": "不同髮段的孔隙度",
+      "answerTextEn": "Porosity along the strand",
+      "note": "不同髮段的孔隙度可能不同，影響吸色及保色。",
+      "sourceDetail": "§2.2",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-34",
+      "number": 34,
+      "section": "WA.H1",
+      "topic": "H1",
+      "domain": "services",
+      "origin": "new",
+      "question": "髮束測試顯示在安全範圍內最多可提淺到 7 度，顧客希望 9 度。最合適的溝通是什麼？",
+      "questionEn": "A strand test shows a safe lift to level 7. The client wants level 9. What is the best consultation response?",
+      "options": [
+        "展示結果，討論可達到的色度或分次計畫",
+        "跳過紀錄直接更換配方",
+        "保證今天達到 9 度",
+        "只看目標色卡作決定"
+      ],
+      "optionsEn": [
+        "Show the test and discuss attainable levels or staged options",
+        "Change formulas without recording the test",
+        "Guarantee level 9 today",
+        "Decide solely from the target swatch"
+      ],
+      "answer": 1,
+      "answerText": "展示結果，討論可達到的色度或分次計畫",
+      "answerTextEn": "Show the test and discuss attainable levels or staged options",
+      "note": "讓顧客理解測試結果與限制，再一起決定可行方案。",
+      "sourceDetail": "§2.3",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-35",
+      "number": 35,
+      "section": "WA.H2",
+      "topic": "H2",
+      "domain": "services",
+      "origin": "new",
+      "question": "在華州使用可重複使用的圍布時，頸部的隔離措施要維持多久？",
+      "questionEn": "In Washington, how long should a neck strip or towel separate a reusable cape from the neck?",
+      "options": [
+        "整個服務期間",
+        "只在收尾時",
+        "只在洗頭時",
+        "只在剪髮前"
+      ],
+      "optionsEn": [
+        "Throughout the service",
+        "Only at the end",
+        "Only during shampooing",
+        "Only before cutting"
+      ],
+      "answer": 1,
+      "answerText": "整個服務期間",
+      "answerTextEn": "Throughout the service",
+      "note": "頸紙或毛巾須持續隔開顧客皮膚與共用圍布。",
+      "sourceDetail": "WAC (2)(a)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-36",
+      "number": 36,
+      "section": "WA.H2",
+      "topic": "H2",
+      "domain": "services",
+      "origin": "new",
+      "question": "華州沙龍何時應清潔並消毒洗髮槽？",
+      "questionEn": "When must a Washington salon clean and disinfect a shampoo bowl?",
+      "options": [
+        "每位員工換班時",
+        "每天打烊時一次",
+        "每次洗髮後",
+        "只有看見染劑時"
+      ],
+      "optionsEn": [
+        "At each staff change",
+        "Once at closing",
+        "After each shampoo",
+        "Only when dye is visible"
+      ],
+      "answer": 3,
+      "answerText": "每次洗髮後",
+      "answerTextEn": "After each shampoo",
+      "note": "即使槽面看來乾淨，每次洗髮後也須處理。",
+      "sourceDetail": "WAC (11)(b)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-37",
+      "number": 37,
+      "section": "WA.H2",
+      "topic": "H2",
+      "domain": "services",
+      "origin": "new",
+      "question": "華州沙龍洗過並消毒的乾淨毛巾應放在哪裡？",
+      "questionEn": "Where should laundered clean towels be stored in a Washington salon?",
+      "options": [
+        "密閉防塵、側面和頂部為實心的櫃子",
+        "有通風孔的髒衣籃",
+        "開放推車",
+        "洗髮槽旁的掛鉤"
+      ],
+      "optionsEn": [
+        "Closed dustproof cabinet with solid sides and top",
+        "Vented soiled-linen hamper",
+        "Open trolley",
+        "Hook next to the basin"
+      ],
+      "answer": 1,
+      "answerText": "密閉防塵、側面和頂部為實心的櫃子",
+      "answerTextEn": "Closed dustproof cabinet with solid sides and top",
+      "note": "清潔布品要防塵並與待洗布品分開。",
+      "sourceDetail": "WAC (14)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-38",
+      "number": 38,
+      "section": "WA.H2",
+      "topic": "H2",
+      "domain": "services",
+      "origin": "new",
+      "question": "依華州規定，使用中的消毒液即使看來清澈，也至少多久要更換一次？",
+      "questionEn": "Under Washington rules, how often must in-use disinfecting solutions be changed even if they look clear?",
+      "options": [
+        "每週",
+        "每天",
+        "每月",
+        "每三天"
+      ],
+      "optionsEn": [
+        "Weekly",
+        "Daily",
+        "Monthly",
+        "Every three days"
+      ],
+      "answer": 2,
+      "answerText": "每天",
+      "answerTextEn": "Daily",
+      "note": "每日更換，另須保持正確濃度和無雜質。這和器具要浸泡多久是不同問題。",
+      "sourceDetail": "WAC (6)(d)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-39",
+      "number": 39,
+      "section": "WA.H2",
+      "topic": "H2",
+      "domain": "services",
+      "origin": "new",
+      "question": "在華州，要給下一位顧客使用洗好的圍布。哪種洗滌方法符合州規？",
+      "questionEn": "Which laundering method meets Washington rules for reusable capes?",
+      "options": [
+        "噴香氛後晾乾",
+        "用工具消毒液擦拭",
+        "洗衣機配洗衣劑及依說明使用的含氯漂白劑",
+        "只用熱水浸泡"
+      ],
+      "optionsEn": [
+        "Spray fragrance and air dry",
+        "Wipe with tool disinfectant",
+        "Machine wash with detergent and chlorine bleach as directed",
+        "Soak in hot water alone"
+      ],
+      "answer": 3,
+      "answerText": "洗衣機配洗衣劑及依說明使用的含氯漂白劑",
+      "answerTextEn": "Machine wash with detergent and chlorine bleach as directed",
+      "note": "重複用的布品按布品規則洗滌，不能套用工具浸泡方法。",
+      "sourceDetail": "WAC (13–14)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-40",
+      "number": 40,
+      "section": "WA.H2",
+      "topic": "H2",
+      "domain": "services",
+      "origin": "new",
+      "question": "工作站旁有熱造型工具。易燃化學品應如何存放？",
+      "questionEn": "A station has heated styling tools. Where should flammable chemicals be stored?",
+      "options": [
+        "放在接通電源的熱捲盒上",
+        "依製造商要求遠離點火源",
+        "放在無標示分裝瓶內",
+        "放在加熱中的工具旁"
+      ],
+      "optionsEn": [
+        "On a powered roller heater",
+        "As directed, away from ignition sources",
+        "In unlabeled bottles",
+        "Beside a heating tool"
+      ],
+      "answer": 2,
+      "answerText": "依製造商要求遠離點火源",
+      "answerTextEn": "As directed, away from ignition sources",
+      "note": "依說明存放並隔離火源，分裝容器也須正確標示。",
+      "sourceDetail": "WAC (1)(h), (4)",
+      "sources": [
+        "WA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-41",
+      "number": 41,
+      "section": "WA.H3",
+      "topic": "H3",
+      "domain": "services",
+      "origin": "new",
+      "question": "頭皮油但髮尾乾。洗髮精通常應主要清潔哪個部位？",
+      "questionEn": "The scalp is oily but the ends are dry. Where should shampoo be concentrated?",
+      "options": [
+        "只洗最乾的部分",
+        "頭皮",
+        "髮中段",
+        "髮尾"
+      ],
+      "optionsEn": [
+        "Only the driest area",
+        "Scalp",
+        "Mid-lengths",
+        "Ends"
+      ],
+      "answer": 2,
+      "answerText": "頭皮",
+      "answerTextEn": "Scalp",
+      "note": "洗髮精主要去除頭皮油脂和堆積物，避免過度搓洗髮尾。",
+      "sourceDetail": "AAD hair care",
+      "sources": [
+        "Care"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-42",
+      "number": 42,
+      "section": "WA.H3",
+      "topic": "H3",
+      "domain": "services",
+      "origin": "new",
+      "question": "哪個因素最適合用來決定一般洗髮頻率？",
+      "questionEn": "What best guides routine shampoo frequency?",
+      "options": [
+        "頭皮出油、髮質和污垢堆積",
+        "所有人固定每天兩次",
+        "只按髮色深淺",
+        "全靠頭髮長度"
+      ],
+      "optionsEn": [
+        "Oiliness, hair type and buildup",
+        "Two washes daily for everyone",
+        "Color depth alone",
+        "Length alone"
+      ],
+      "answer": 1,
+      "answerText": "頭皮出油、髮質和污垢堆積",
+      "answerTextEn": "Oiliness, hair type and buildup",
+      "note": "依個人狀況調整。乾燥捲髮與油性直髮的需求可不同。",
+      "sourceDetail": "AAD hair care",
+      "sources": [
+        "Care",
+        "Curls"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-43",
+      "number": 43,
+      "section": "WA.H3",
+      "topic": "H3",
+      "domain": "services",
+      "origin": "new",
+      "question": "顧客的頭髮粗厚而緊捲，容易打結。哪種方式較溫和？",
+      "questionEn": "Thick, tightly curled hair tangles easily. Which approach is gentler?",
+      "options": [
+        "用毛巾來回搓揉",
+        "先把結拉緊再梳",
+        "用護髮品潤滑，分區以寬齒梳從髮尾慢慢解結",
+        "乾髮以密齒梳從髮根用力梳到底"
+      ],
+      "optionsEn": [
+        "Rub briskly with a towel",
+        "Tighten each knot before combing",
+        "Use conditioner and a wide-tooth comb in sections, starting at the ends",
+        "Rake dry hair from roots with a fine comb"
+      ],
+      "answer": 3,
+      "answerText": "用護髮品潤滑，分區以寬齒梳從髮尾慢慢解結",
+      "answerTextEn": "Use conditioner and a wide-tooth comb in sections, starting at the ends",
+      "note": "先處理髮尾的小結，逐步向上，減少拉扯和斷裂。",
+      "sourceDetail": "AAD curly hair",
+      "sources": [
+        "Care",
+        "Curls"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-44",
+      "number": 44,
+      "section": "WA.H3",
+      "topic": "H3",
+      "domain": "services",
+      "origin": "new",
+      "question": "細直髮容易因護髮品顯得扁塌。一般應先把護髮品集中在哪裡？",
+      "questionEn": "Fine straight hair gets weighed down by conditioner. Where should it usually be concentrated?",
+      "options": [
+        "耳後皮膚",
+        "前額皮膚",
+        "頭皮",
+        "髮尾"
+      ],
+      "optionsEn": [
+        "Skin behind the ears",
+        "Forehead skin",
+        "Scalp",
+        "Ends"
+      ],
+      "answer": 4,
+      "answerText": "髮尾",
+      "answerTextEn": "Ends",
+      "note": "細直髮可著重髮尾。粗厚乾捲髮可能需要整段調理。",
+      "sourceDetail": "AAD hair care",
+      "sources": [
+        "Care"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-45",
+      "number": 45,
+      "section": "WA.H4",
+      "topic": "H4",
+      "domain": "services",
+      "origin": "new",
+      "question": "編辮時顧客說頭皮被拉得很痛。應怎麼做？",
+      "questionEn": "A client reports scalp pain while you braid. What should you do?",
+      "options": [
+        "立即放鬆或重編以降低張力",
+        "請顧客忍耐幾天",
+        "編得更緊以固定",
+        "加重髮飾"
+      ],
+      "optionsEn": [
+        "Loosen or redo the braid with less tension",
+        "Ask the client to tolerate it for days",
+        "Braid tighter to secure it",
+        "Add heavy accessories"
+      ],
+      "answer": 1,
+      "answerText": "立即放鬆或重編以降低張力",
+      "answerTextEn": "Loosen or redo the braid with less tension",
+      "note": "疼痛提示拉力太強。長期牽拉可能造成牽引性脫髮。",
+      "sourceDetail": "AAD traction",
+      "sources": [
+        "Tension"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-46",
+      "number": 46,
+      "section": "WA.H4",
+      "topic": "H4",
+      "domain": "services",
+      "origin": "new",
+      "question": "長期使用很重且拉緊的接髮，髮際線逐漸稀疏。最應警惕什麼？",
+      "questionEn": "Heavy tight extensions are followed by thinning along the hairline. What is the main concern?",
+      "options": [
+        "天然髮旋增加",
+        "髮色自然變淺",
+        "牽引性脫髮",
+        "色素沉積"
+      ],
+      "optionsEn": [
+        "More natural cowlicks",
+        "Natural lightening",
+        "Traction alopecia",
+        "Pigment deposit"
+      ],
+      "answer": 3,
+      "answerText": "牽引性脫髮",
+      "answerTextEn": "Traction alopecia",
+      "note": "持續拉力會損害毛囊，應減輕牽拉，發現脫髮及早就醫。",
+      "sourceDetail": "AAD traction",
+      "sources": [
+        "Tension"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-47",
+      "number": 47,
+      "section": "WA.H4",
+      "topic": "H4",
+      "domain": "services",
+      "origin": "new",
+      "question": "使用一般電夾板造型，哪一項能降低熱損傷風險？",
+      "questionEn": "Which practice helps limit heat damage from a conventional flat iron?",
+      "options": [
+        "在乾髮上採低或中溫",
+        "同處停留越久越好",
+        "濕髮直接用最高溫",
+        "每次都用最高溫"
+      ],
+      "optionsEn": [
+        "Use low or medium heat on dry hair",
+        "Hold in one place as long as possible",
+        "Use maximum heat on wet hair",
+        "Always choose maximum heat"
+      ],
+      "answer": 1,
+      "answerText": "在乾髮上採低或中溫",
+      "answerTextEn": "Use low or medium heat on dry hair",
+      "note": "一般夾板先確認頭髮已乾，降低熱度並減少重複加熱。",
+      "sourceDetail": "AAD styling",
+      "sources": [
+        "Heat"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-48",
+      "number": 48,
+      "section": "WA.H4",
+      "topic": "H4",
+      "domain": "services",
+      "origin": "new",
+      "question": "使用吹風機前，哪種準備能減少熱暴露和摩擦？",
+      "questionEn": "Which preparation can reduce heat exposure and friction before blow-drying?",
+      "options": [
+        "用毛巾輕吸水分，先讓頭髮自然乾一部分",
+        "先拉緊濕髮再大力刷",
+        "讓頭髮滴水時直接最高溫吹",
+        "用毛巾快速來回搓"
+      ],
+      "optionsEn": [
+        "Blot gently and let hair partially air-dry",
+        "Stretch wet hair and brush hard",
+        "Start at maximum heat on dripping hair",
+        "Rub back and forth briskly"
+      ],
+      "answer": 1,
+      "answerText": "用毛巾輕吸水分，先讓頭髮自然乾一部分",
+      "answerTextEn": "Blot gently and let hair partially air-dry",
+      "note": "輕吸水分、縮短高熱暴露，避免摩擦拉扯。",
+      "sourceDetail": "AAD hair care",
+      "sources": [
+        "Care"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-49",
+      "number": 49,
+      "section": "WA.H5",
+      "topic": "H5",
+      "domain": "services",
+      "origin": "new",
+      "question": "在 1 到 10 度的常用色度系統中，從 5 度到 8 度代表什麼？",
+      "questionEn": "On a standard 1–10 color level scale, what does moving from 5 to 8 mean?",
+      "options": [
+        "只改變冷暖",
+        "降低三個 pH 單位",
+        "加深三度",
+        "提淺三度"
+      ],
+      "optionsEn": [
+        "Only a change in warmth",
+        "Three pH units lower",
+        "Three levels darker",
+        "Three levels lighter"
+      ],
+      "answer": 4,
+      "answerText": "提淺三度",
+      "answerTextEn": "Three levels lighter",
+      "note": "色度表示深淺，色調表示冷暖或色彩傾向。",
+      "sourceDetail": "§1.1",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-50",
+      "number": 50,
+      "section": "WA.H5",
+      "topic": "H5",
+      "domain": "services",
+      "origin": "new",
+      "question": "髮色已達目標深淺，但橙色過強。依基本色環，哪種色調能中和橙色？",
+      "questionEn": "The level is right but the hair looks too orange. Which tone is opposite orange on the color wheel?",
+      "options": [
+        "金",
+        "藍",
+        "黃",
+        "紅"
+      ],
+      "optionsEn": [
+        "Gold",
+        "Blue",
+        "Yellow",
+        "Red"
+      ],
+      "answer": 2,
+      "answerText": "藍",
+      "answerTextEn": "Blue",
+      "note": "藍與橙互補。先判斷底色，再按產品系統選配方。",
+      "sourceDetail": "§3.1",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-51",
+      "number": 51,
+      "section": "WA.H5",
+      "topic": "H5",
+      "domain": "services",
+      "origin": "new",
+      "question": "漂淺後留下淡黃色，希望維持色度並減少黃感。基本互補色為何？",
+      "questionEn": "Lightened hair has a pale yellow cast. Which complementary tone counters yellow?",
+      "options": [
+        "橙",
+        "黃",
+        "紫",
+        "綠"
+      ],
+      "optionsEn": [
+        "Orange",
+        "Yellow",
+        "Violet",
+        "Green"
+      ],
+      "answer": 3,
+      "answerText": "紫",
+      "answerTextEn": "Violet",
+      "note": "紫與黃互補。中和色調與繼續提淺是不同目標。",
+      "sourceDetail": "§3.1",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-52",
+      "number": 52,
+      "section": "WA.H5",
+      "topic": "H5",
+      "domain": "services",
+      "origin": "new",
+      "question": "顧客之前大幅漂淺，現在要染回深棕。為什麼可能需要先補色？",
+      "questionEn": "Why might a colorist fill very lightened hair before returning it to dark brown?",
+      "options": [
+        "使毛囊停止生長",
+        "補回深色需要的暖底色",
+        "去除新生髮",
+        "提高頭髮密度"
+      ],
+      "optionsEn": [
+        "Stop follicle growth",
+        "Replace missing warm underlying pigment",
+        "Remove regrowth",
+        "Increase density"
+      ],
+      "answer": 2,
+      "answerText": "補回深色需要的暖底色",
+      "answerTextEn": "Replace missing warm underlying pigment",
+      "note": "大幅加深時缺少底色可能使成色空洞偏灰。先依髮況和目標色評估。",
+      "sourceDetail": "Chapter 7",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-53",
+      "number": 53,
+      "section": "WA.H5",
+      "topic": "H5",
+      "domain": "services",
+      "origin": "new",
+      "question": "顧客想要細緻分散、融合自然的鋁箔挑染。哪種取髮方式最合適？",
+      "questionEn": "A client wants finely dispersed, blended foil highlights. Which selection method fits best?",
+      "options": [
+        "細密挑織",
+        "全頭單色染",
+        "厚重整片取髮",
+        "只補染髮根"
+      ],
+      "optionsEn": [
+        "Fine weave",
+        "Single all-over color",
+        "Thick solid slice",
+        "Root retouch only"
+      ],
+      "answer": 1,
+      "answerText": "細密挑織",
+      "answerTextEn": "Fine weave",
+      "note": "細密交錯取髮讓明暗分散，整片取髮形成較明顯色塊。",
+      "sourceDetail": "§5.1",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-54",
+      "number": 54,
+      "section": "WA.H5",
+      "topic": "H5",
+      "domain": "services",
+      "origin": "new",
+      "question": "造型師用刷子輕掃髮片表面，髮尾可加強飽和度。這是哪種手法？",
+      "questionEn": "A colorist sweeps lightener over the surface of sections and may saturate the ends. Which technique is this?",
+      "options": [
+        "全頭補根",
+        "化學直髮",
+        "手刷染",
+        "均勻單色覆蓋"
+      ],
+      "optionsEn": [
+        "Full root retouch",
+        "Chemical relaxing",
+        "Balayage",
+        "Uniform single-process coverage"
+      ],
+      "answer": 3,
+      "answerText": "手刷染",
+      "answerTextEn": "Balayage",
+      "note": "Balayage 指手刷技法，ombré 指漸層外觀，兩個詞用途不同。",
+      "sourceDetail": "§6.1",
+      "sources": [
+        "Paint"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-55",
+      "number": 55,
+      "section": "WA.H5",
+      "topic": "H5",
+      "domain": "services",
+      "origin": "new",
+      "question": "漂淺後有新生髮，只需補漂。為什麼應避開已漂淺的髮段？",
+      "questionEn": "Why avoid overlapping lightener onto previously lightened lengths during a regrowth retouch?",
+      "options": [
+        "改變自然生長方向",
+        "使毛囊變粗",
+        "完全消除皮膚敏感風險",
+        "減少斷裂與色帶風險"
+      ],
+      "optionsEn": [
+        "Change natural growth direction",
+        "Thicken follicles",
+        "Eliminate allergy risk",
+        "Reduce breakage and banding"
+      ],
+      "answer": 4,
+      "answerText": "減少斷裂與色帶風險",
+      "answerTextEn": "Reduce breakage and banding",
+      "note": "已漂部位的結構已改變，重疊處理更容易受損。",
+      "sourceDetail": "Chapter 4",
+      "sources": [
+        "Colour"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-56",
+      "number": 56,
+      "section": "WA.H5",
+      "topic": "H5",
+      "domain": "services",
+      "origin": "new",
+      "question": "記錄顯示髮中段做過氫氧化鈉直髮。現在想在同段用硫代乙醇酸鹽燙髮，首要問題是什麼？",
+      "questionEn": "Records show sodium hydroxide relaxer on the mid-lengths. What is the main concern with a thio perm on that same hair?",
+      "options": [
+        "只影響髮捲大小",
+        "兩系統不相容，可能斷髮",
+        "兩者會互相加強護髮效果",
+        "只影響髮色深淺"
+      ],
+      "optionsEn": [
+        "Only rod size is affected",
+        "Incompatible systems may cause breakage",
+        "They enhance each other's conditioning",
+        "Only color depth changes"
+      ],
+      "answer": 2,
+      "answerText": "兩系統不相容，可能斷髮",
+      "answerTextEn": "Incompatible systems may cause breakage",
+      "note": "先問清化學處理史，避免在氫氧化物處理過的髮段疊用硫代系統。",
+      "sourceDetail": "Chemical incompatibility",
+      "sources": [
+        "Relax"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-57",
+      "number": 57,
+      "section": "WA.H5",
+      "topic": "H5",
+      "domain": "services",
+      "origin": "new",
+      "question": "硫代乙醇酸鹽系統的還原步驟後，通常用哪一類中和劑幫助重新形成二硫鍵？",
+      "questionEn": "After reduction in a thio system, which type of neutralizer helps reform disulfide bonds?",
+      "options": [
+        "單純潤滑油",
+        "乾洗粉",
+        "另一種還原劑",
+        "氧化劑"
+      ],
+      "optionsEn": [
+        "Plain lubricating oil",
+        "Dry shampoo powder",
+        "Another reducing agent",
+        "Oxidizer"
+      ],
+      "answer": 4,
+      "answerText": "氧化劑",
+      "answerTextEn": "Oxidizer",
+      "note": "硫代系統先還原再氧化固定，常見的氧化劑是過氧化氫。",
+      "sourceDetail": "Thiols",
+      "sources": [
+        "Relax"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-58",
+      "number": 58,
+      "section": "WA.H5",
+      "topic": "H5",
+      "domain": "services",
+      "origin": "new",
+      "question": "依美國 FDA 消費者指引，燙髮、化學拉直或漂髮後，要等至少多久才染髮？",
+      "questionEn": "Under FDA consumer guidance, how long should someone wait after perming, relaxing or bleaching before dyeing hair?",
+      "options": [
+        "7 天",
+        "當天",
+        "48 小時",
+        "至少 14 天"
+      ],
+      "optionsEn": [
+        "7 days",
+        "Same day",
+        "48 hours",
+        "At least 14 days"
+      ],
+      "answer": 4,
+      "answerText": "至少 14 天",
+      "answerTextEn": "At least 14 days",
+      "note": "題目問的是先燙、拉直或漂，之後才染。不能把這個數字反向套用到所有服務。",
+      "sourceDetail": "FDA hair dyes",
+      "sources": [
+        "FDA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-59",
+      "number": 59,
+      "section": "WA.H5",
+      "topic": "H5",
+      "domain": "services",
+      "origin": "new",
+      "question": "染劑皮膚測試出現紅疹，顧客說以前沒事。應如何處理？",
+      "questionEn": "A dye patch test causes a rash despite prior use without a problem. What should you do?",
+      "options": [
+        "縮短時間照染",
+        "只戴手套就照染",
+        "不要使用該染劑",
+        "用水稀釋照染"
+      ],
+      "optionsEn": [
+        "Proceed for less time",
+        "Wear gloves and proceed",
+        "Do not use that dye",
+        "Dilute and proceed"
+      ],
+      "answer": 3,
+      "answerText": "不要使用該染劑",
+      "answerTextEn": "Do not use that dye",
+      "note": "過去沒有反應不保證這次安全。FDA 建議每次染前進行測試並觀察 48 小時。",
+      "sourceDetail": "FDA patch testing",
+      "sources": [
+        "Patch",
+        "FDA"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    },
+    {
+      "id": "WA-60",
+      "number": 60,
+      "section": "WA.H5",
+      "topic": "H5",
+      "domain": "services",
+      "origin": "new",
+      "question": "遇到新的化學拉直產品，舊課本和原廠的處理時限不同。應依據什麼決定？",
+      "questionEn": "A new relaxer has a different processing limit than an old textbook. What should govern its use?",
+      "options": [
+        "其他品牌的操作時間",
+        "該產品說明及安全資料表",
+        "為追求效果自行延長",
+        "舊課本統一分鐘數"
+      ],
+      "optionsEn": [
+        "Another brand's timing",
+        "Product directions and safety data sheet",
+        "Extra time to intensify the result",
+        "A universal textbook time"
+      ],
+      "answer": 2,
+      "answerText": "該產品說明及安全資料表",
+      "answerTextEn": "Product directions and safety data sheet",
+      "note": "不同產品不能共用一個時限。不要超過產品規定的處理時間。",
+      "sourceDetail": "WAC (4), FDA",
+      "sources": [
+        "WA",
+        "Patch"
+      ],
+      "graded": true,
+      "status": "original_practice"
+    }
+  ]
+}
